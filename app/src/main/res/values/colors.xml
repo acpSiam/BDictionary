@@ -197,10 +197,6 @@
     <color name="coral_md_theme_light_inverseOnSurface">#FBEEEC</color>
     <color name="coral_md_theme_light_inverseSurface">#362F2E</color>
     <color name="coral_md_theme_light_inversePrimary">#FFB4AA</color>
-    <color name="coral_md_theme_light_shadow">#000000</color>
-    <color name="coral_md_theme_light_surfaceTint">#AC332A</color>
-    <color name="coral_md_theme_light_outlineVariant">#D8C2BF</color>
-    <color name="coral_md_theme_light_scrim">#000000</color>
     <color name="coral_md_theme_dark_primary">#FFB4AA</color>
     <color name="coral_md_theme_dark_onPrimary">#690004</color>
     <color name="coral_md_theme_dark_primaryContainer">#8B1A16</color>
@@ -227,10 +223,6 @@
     <color name="coral_md_theme_dark_inverseOnSurface">#201A19</color>
     <color name="coral_md_theme_dark_inverseSurface">#EDE0DE</color>
     <color name="coral_md_theme_dark_inversePrimary">#AC332A</color>
-    <color name="coral_md_theme_dark_shadow">#000000</color>
-    <color name="coral_md_theme_dark_surfaceTint">#FFB4AA</color>
-    <color name="coral_md_theme_dark_outlineVariant">#534341</color>
-    <color name="coral_md_theme_dark_scrim">#000000</color>
 
 
 

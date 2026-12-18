@@ -10,7 +10,7 @@
     <com.airbnb.lottie.LottieAnimationView
         android:layout_width="200dp"
         android:layout_height="200dp"
-        app:lottie_rawRes="@raw/empty_book"
+        app:lottie_rawRes="@raw/little_reader"
         android:layout_gravity="center"/>
 
 </FrameLayout>

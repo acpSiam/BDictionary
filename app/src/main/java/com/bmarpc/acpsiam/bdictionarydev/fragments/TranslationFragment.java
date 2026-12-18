@@ -2,582 +2,403 @@ package com.bmarpc.acpsiam.bdictionarydev.fragments;
 
 import static android.app.Activity.RESULT_OK;
 
-import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.database.Cursor;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
 import android.text.Editable;
-import android.text.TextUtils;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.RelativeSizeSpan;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.ReadingSettings;
+import com.bmarpc.acpsiam.bdictionarydev.views.DailyWord;
 import android.text.TextWatcher;
-import android.util.TypedValue;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
-import androidx.viewpager2.widget.ViewPager2;
 
 import com.bmarpc.acpsiam.bdictionarydev.R;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelper;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelperIdioms;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelperPrepositions;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelperProverbs;
-import com.bmarpc.acpsiam.bdictionarydev.otherclasses.LibraryModel;
+import com.bmarpc.acpsiam.bdictionarydev.databinding.FragmentTranslationBinding;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.DictionaryStore;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.Entry;
 import com.bmarpc.acpsiam.bdictionarydev.otherclasses.MyMethods;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
-import com.google.android.material.tabs.TabLayout;
+import com.bmarpc.acpsiam.bdictionarydev.views.WordSearchView;
 import com.google.android.material.tabs.TabLayoutMediator;
-import com.google.android.material.textfield.MaterialAutoCompleteTextView;
-import com.google.android.material.textfield.TextInputLayout;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import org.jetbrains.annotations.NotNull;
-
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Future;
 
-public class TranslationFragment extends Fragment implements View.OnClickListener {
+public class TranslationFragment extends Fragment {
+    private final Handler debounce = new Handler(Looper.getMainLooper());
+    private int revision;
+    private Future<?> pending;
+    private DictionaryStore store;
+    private FragmentTranslationBinding ui;
+    private WordSearchView search;
+    private Entry current;
+    private ReadingSettings settings;
+    private DailyWord daily;
+    private int restorePage;
+    private TabLayoutMediator tabs;
+    private ColorStateList normalTint;
+    private TextToSpeech speech;
+    private boolean speechReady;
+    private String pendingSpeech;
 
-    DBHelper dbHelper;
-    DBHelperIdioms dbHelperIdioms;
-    DBHelperProverbs dbHelperProverbs;
-    DBHelperPrepositions dbHelperPrepositions;
-    String PRONUNCIATION_BANGLA = null;
-    String PRONUNCIATION_ENGLISH = null;
-    String ENGLISH, BANGLA, EN_SYNS, BN_SYNS, SENTS, WORD_TYPE, DEFINITION_EN, DEFINITION_BN, ANTONYMS;
-    String EN_SYNS1, BN_SYNS1, ANTS1, SENTS1; //Prefs
-    String WORD_TYPE1, DEF_EN1, DEF_BN1; //Prefs
-    TabLayout tabLayout;
-    @ColorInt
-    int colorNormalSaveButtonTint;
-    MaterialButton voiceInputButton;
-    private TextInputLayout searchTextLayout;
-    private TextView mainWord, translatedWord, animationText;
-    private LinearLayout lottieLayout, hiddenLayout, viewpagerHiddenLayout;
-    private MaterialAutoCompleteTextView searchText;
-    private ExtendedFloatingActionButton saveButton, speakButton, copyButton;
-    private TextToSpeech textToSpeech;
-    private String PRONUNCIATION = null;
-    private ViewPager2 viewPager2;
-    // ActivityResultLauncher for speech recognition
-    private ActivityResultLauncher<Intent> speechRecognitionLauncher;
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-
-        View v = inflater.inflate(R.layout.fragment_translation, container, false);
-
-
-        Resources.Theme theme = requireActivity().getTheme();
-
-        TypedValue colorNormalFavButton = new TypedValue();
-        theme.resolveAttribute(com.google.android.material.R.attr.colorOnPrimaryContainer, colorNormalFavButton, true);
-        colorNormalSaveButtonTint = colorNormalFavButton.data;
-
-
-        //*Assigning Variables
-        dbHelper = new DBHelper(getContext());
-        dbHelperIdioms = new DBHelperIdioms(getContext());
-        dbHelperProverbs = new DBHelperProverbs(getContext());
-        dbHelperPrepositions = new DBHelperPrepositions(getContext());
-
-        //*Finding IDs
-        mainWord = v.findViewById(R.id.main_word);
-        translatedWord = v.findViewById(R.id.translated_word);
-        animationText = v.findViewById(R.id.fragment_library_animation_text);
-        saveButton = v.findViewById(R.id.fragment_translate_save_button);
-        speakButton = v.findViewById(R.id.fragment_translate_speak_button);
-        copyButton = v.findViewById(R.id.fragment_translate_copy_button);
-
-        lottieLayout = v.findViewById(R.id.lottie_layout_id);
-        searchText = v.findViewById(R.id.search_text_id);
-        searchTextLayout = v.findViewById(R.id.search_text_layout_id);
-        hiddenLayout = v.findViewById(R.id.hidden_translation_layout_id);
-        viewpagerHiddenLayout = v.findViewById(R.id.viewpager_hidden_layout);
-
-        viewPager2 = v.findViewById(R.id.pager);
-        tabLayout = v.findViewById(R.id.tab_layout_id);
-
-        voiceInputButton = v.findViewById(R.id.voice_input_button);
-
-
-        //*Setting the end icon for Translation Text Input
-        updateEndIconVisibility(searchTextLayout.getEditText().getText().toString());
-
-        // Add a TextWatcher to monitor changes in the TextInputEditText
-        searchTextLayout.getEditText().addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-                // Update the end icon visibility based on text length
-                updateEndIconVisibility(editable.toString());
-            }
-        });
-
-
-        // Initialize the ActivityResultLauncher
-        speechRecognitionLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                        // Get the speech recognition results as a list of strings
-                        ArrayList<String> speechResults = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-                        if (speechResults != null && !speechResults.isEmpty()) {
-                            // Set the recognized speech as the text in the TextInputLayout
-                            String recognizedText = speechResults.get(0);
-                            searchTextLayout.getEditText().setText(recognizedText.split(" ")[0]);
-                            translateWord(recognizedText.split(" ")[0].trim());
-                            updateEndIconVisibility(recognizedText.split(" ")[0]);
-                            searchTextLayout.clearFocus();
-                        }
-                    }
-                });
-
-
-        voiceInputButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (TextUtils.isEmpty(searchTextLayout.getEditText().getText())) {
-                    startVoiceInput();
+    private final ActivityResultLauncher<Intent> voice = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (ui == null || result.getResultCode() != RESULT_OK || result.getData() == null) return;
+                List<String> matches = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                if (matches != null && !matches.isEmpty()) {
+                    search.setText(matches.get(0), false);
+                    submit(matches.get(0), true);
                 }
+            });
+
+    public static TranslationFragment forSavedWord(String word, boolean fromFavourites) {
+        TranslationFragment fragment = new TranslationFragment();
+        Bundle arguments = new Bundle();
+        arguments.putString("saved_word", word);
+        arguments.putBoolean("record_lookup", fromFavourites);
+        fragment.setArguments(arguments);
+        return fragment;
+    }
+
+    public TranslationFragment() {
+        super(R.layout.fragment_translation);
+    }
+
+    @Override public void onViewCreated(@NonNull View view, Bundle state) {
+        ui = FragmentTranslationBinding.bind(view);
+        store = DictionaryStore.get(requireContext());
+        search = ui.searchTextId;
+        settings = new ReadingSettings(requireContext());
+        ui.translatedWord.setTextSize(settings.textSize() + 2);
+        SpannableString hint = new SpannableString(getString(R.string.translate));
+        hint.setSpan(new RelativeSizeSpan(.875f), 0, hint.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        search.setHint(hint);
+        ui.runSearch.setOnClickListener(v -> {
+            if (search.length() > 0) submit(search.getText().toString(), true);
+            else {
+                search.requestFocus();
+                requireContext().getSystemService(InputMethodManager.class)
+                        .showSoftInput(search, InputMethodManager.SHOW_IMPLICIT);
             }
         });
-
-
-        //*Setting up the adapter to the search EditText
-        ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(requireActivity(), android.R.layout.simple_list_item_1, LibraryModel.allEnWordsArrayList);
-        searchText.setAdapter(arrayAdapter);
-
-        searchText.setOnItemClickListener((parent, view, position, id) -> {
-            String clickedItem = parent.getItemAtPosition(position).toString();
-            if (clickedItem.endsWith("(IDIOM)")) {
-                clickedItem = clickedItem.replace("(IDIOM)", " ").trim();
-            } else if (clickedItem.endsWith("(PROVERB)")) {
-                clickedItem = clickedItem.replace("(PROVERB)", " ").trim();
-            } else if (clickedItem.endsWith("(PREPOSITIONS)")) {
-                clickedItem = clickedItem.replace("(PREPOSITIONS)", " ").trim();
-            }
-            translateWord(clickedItem.trim());
+        ui.clearSearch.setOnClickListener(v -> {
+            search.getText().clear();
+            search.requestFocus();
         });
-
-
-        //*Cleaning up the fields
-        mainWord.setText(null);
-        translatedWord.setText(null);
-        mainTextChecker();
-
-
-        //*Implementing ClickListeners
-        saveButton.setOnClickListener(this);
-        speakButton.setOnClickListener(this);
-        copyButton.setOnClickListener(this);
-        translatedWord.setOnClickListener(this);
-
-
-        searchTextLayout.setEndIconOnClickListener(v12 -> {
-            searchText.setText(null);
-            mainWord.setText(null);
-            mainTextChecker();
-        });
-
-        searchTextLayout.setErrorIconOnClickListener(v13 -> {
-            searchTextLayout.setErrorEnabled(false);
-            searchText.setText(null);
-        });
-
-
-        searchText.setOnKeyListener((v1, keyCode, event) -> {
-
-
-            //To filter keyListener from being triggered twice
-            if (event.getAction() != KeyEvent.ACTION_DOWN)
+        if (settings.showDaily()) {
+            ui.dailyCard.dailyMeaning.setTextSize(settings.textSize() + 2);
+            daily = new DailyWord(ui.dailyCard, getViewLifecycleOwner(), store, word -> {
+                search.setText(word, false);
+                search.setSelection(word.length());
+                submit(word, true);
+            }, state);
+        } else {
+            ui.dailyCard.getRoot().setVisibility(View.GONE);
+        }
+        normalTint = ui.fragmentTranslateSaveButton.getIconTint();
+        ui.pager.setSaveEnabled(false);
+        search.setOnItemClickListener((parent, row, position, id) -> submit(search.getText().toString(), true));
+        search.setOnEditorActionListener((v, action, event) -> {
+            if (action == EditorInfo.IME_ACTION_SEARCH || action == EditorInfo.IME_ACTION_DONE ||
+                    (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) {
+                if (event == null || event.getAction() == KeyEvent.ACTION_DOWN) {
+                    submit(search.getText().toString(), true);
+                }
                 return true;
-
-            if (keyCode == KeyEvent.KEYCODE_ENTER) {
-                if (searchText != null) {
-                    translateWord(searchText.getText().toString().trim());
-                }
             }
-
-            return true;
+            return false;
         });
-
-        return v;
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable text) {
+                edited(text.toString().trim());
+            }
+        });
+        ui.voiceInputButton.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.voice_language)
+                .setItems(R.array.locale_labels, (dialog, choice) -> listen(choice == 0 ? "en-US" : "bn-BD"))
+                .show());
+        ui.fragmentTranslateSaveButton.setOnClickListener(v -> toggleFavourite());
+        ui.fragmentTranslateSpeakButton.setOnClickListener(v -> speak(current.word, current.fromBangla ? BANGLA : Locale.ENGLISH));
+        ui.translatedWord.setOnClickListener(v -> speak(current.meaning, current.fromBangla ? Locale.ENGLISH : BANGLA));
+        ui.fragmentTranslateCopyButton.setOnClickListener(v ->
+                MyMethods.copyToClipboard(requireContext(), current.word + " : " + current.meaning));
+        empty(false);
     }
 
-
-    @SuppressLint({"SetTextI18n", "UseCompatLoadingForDrawables"})
-    private void translateWord(String s) {
-        searchText.dismissDropDown();
-        ArrayList<Cursor> cursorArrayList = new ArrayList<>();
-        Cursor cursor = dbHelper.fetchEnToBnData(s);
-        Cursor idiomCursor = dbHelperIdioms.fetchEnToBnIdiomsData(s);
-        Cursor proverbsCursor = dbHelperProverbs.fetchEnToBnProverbsData(s);
-        Cursor prepositionsCursor = dbHelperPrepositions.fetchEnToBnPrepositionsData(s);
-
-        cursorArrayList.add(idiomCursor);
-        cursorArrayList.add(prepositionsCursor);
-        cursorArrayList.add(proverbsCursor);
-        cursorArrayList.add(cursor);
-
-        Cursor finalCursor = null;
-        for (int x = 0; x < cursorArrayList.size(); x++) {
-            if (cursorArrayList.get(x).getCount() != 0) {
-                finalCursor = cursorArrayList.get(x);
-                break;
-            }
+    @Override public void onViewStateRestored(Bundle state) {
+        super.onViewStateRestored(state);
+        if (state != null && state.containsKey("word")) {
+            restorePage = state.getInt("page");
+            submit(state.getString("word"), false);
+        } else if (state == null && getArguments() != null && getArguments().containsKey("saved_word")) {
+            String word = getArguments().getString("saved_word");
+            search.setText(word, false);
+            search.setSelection(word.length());
+            // History reopens the existing entry. A favourite follows the normal privacy setting.
+            submit(word, getArguments().getBoolean("record_lookup"));
         }
-        if (finalCursor != null) {
-            while (finalCursor.moveToNext()) {
-                if (searchTextLayout.getError() != null) {
-                    searchTextLayout.setError(null);
+    }
+
+    @Override public void onSaveInstanceState(@NonNull Bundle out) {
+        if (daily != null) daily.save(out);
+        if (current != null && ui != null) {
+            out.putString("word", current.word);
+            out.putInt("page", ui.pager.getCurrentItem());
+        }
+        super.onSaveInstanceState(out);
+    }
+
+    private int invalidateSearch() {
+        debounce.removeCallbacksAndMessages(null);
+        if (pending != null) pending.cancel(false);
+        return ++revision;
+    }
+
+    private void edited(String prefix) {
+        int request = invalidateSearch();
+        ui.voiceInputButton.setVisibility(search.length() == 0 ? View.VISIBLE : View.GONE);
+        ui.clearSearch.setVisibility(search.length() == 0 ? View.GONE : View.VISIBLE);
+        ui.searchError.setVisibility(View.GONE);
+        if (search.isPerformingCompletion()) return;
+        search.dismissDropDown();
+        search.setAdapter(null);
+        if (prefix.isEmpty()) {
+            empty(false);
+            return;
+        }
+        int minLetters = settings.letters();
+        if (minLetters == 0 || prefix.length() < minLetters) return;
+        debounce.postDelayed(() -> {
+            if (!search.hasFocus()) return;
+            pending = store.run(getViewLifecycleOwner(), () -> store.suggest(prefix), words -> {
+                if (request != revision || !search.hasFocus() || !search.hasWindowFocus()) return;
+                if (words.isEmpty()) return;
+                search.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1, words));
+                search.showDropDown();
+            });
+        }, 120);
+    }
+
+    private void submit(String input, boolean record) {
+        String word = input.trim();
+        int request = invalidateSearch();
+        search.dismissDropDown();
+        search.setAdapter(null);
+        if (word.isEmpty()) {
+            empty(false);
+            return;
+        }
+        pending = store.run(getViewLifecycleOwner(), () -> store.lookup(word), entry -> {
+            if (revision != request) return;
+            if (entry == null) {
+                empty(true);
+                ui.searchError.setVisibility(View.VISIBLE);
+                return;
+            }
+            if (record) {
+                if (settings.saveHistory()) {
+                    store.run(getViewLifecycleOwner(), () -> store.record(entry), ignored -> {});
                 }
-
-
-                if (finalCursor == cursor) {
-                    ENGLISH = s;
-                    BANGLA = cursor.getString(2);
-                    PRONUNCIATION = cursor.getString(3);
-                    EN_SYNS = cursor.getString(4);
-                    BN_SYNS = cursor.getString(5);
-                    SENTS = cursor.getString(6);
-                    WORD_TYPE = cursor.getString(7);
-                    DEFINITION_EN = cursor.getString(8);
-                    DEFINITION_BN = cursor.getString(9);
-                    ANTONYMS = cursor.getString(10);
-                } else if (finalCursor == idiomCursor) {
-                    ENGLISH = s;
-                    BANGLA = idiomCursor.getString(2);
-                    DEFINITION_EN = idiomCursor.getString(4);
-                    SENTS = idiomCursor.getString(3);
-                    PRONUNCIATION = "";
-                    EN_SYNS = "";
-                    BN_SYNS = "";
-                    WORD_TYPE = "Idiom";
-                    DEFINITION_BN = "";
-                    ANTONYMS = "";
-                } else if (finalCursor == proverbsCursor) {
-                    ENGLISH = s;
-                    BANGLA = proverbsCursor.getString(2);
-                    DEFINITION_EN = "";
-                    SENTS = "";
-                    PRONUNCIATION = "";
-                    EN_SYNS = "";
-                    BN_SYNS = "";
-                    WORD_TYPE = "";
-                    DEFINITION_BN = "";
-                    ANTONYMS = "";
-                } else if (finalCursor == prepositionsCursor) {
-                    ENGLISH = s;
-                    BANGLA = prepositionsCursor.getString(2);
-                    DEFINITION_EN = "";
-                    SENTS = prepositionsCursor.getString(3);
-                    PRONUNCIATION = "";
-                    EN_SYNS = "";
-                    BN_SYNS = "";
-                    WORD_TYPE = "";
-                    DEFINITION_BN = "";
-                    ANTONYMS = "";
-                }
-
-
+                InputMethodManager keyboard = (InputMethodManager) requireContext()
+                        .getSystemService(Context.INPUT_METHOD_SERVICE);
+                keyboard.hideSoftInputFromWindow(search.getWindowToken(), 0);
             }
+            display(entry, record);
+        });
+    }
 
+    private void empty(boolean miss) {
+        current = null;
+        detachPages();
+        ui.hiddenTranslationLayoutId.setVisibility(View.GONE);
+        ui.viewpagerHiddenLayout.setVisibility(View.GONE);
+        ui.englishResults.setVisibility(View.GONE);
+        ui.lottieLayoutId.setVisibility(View.VISIBLE);
+        ui.fragmentLibraryAnimationText.setText(miss ? R.string.wrong_word_lottie_speech : R.string.initial_lottie_speech);
+    }
 
-            recordSearchedData(s, BANGLA, PRONUNCIATION, EN_SYNS, BN_SYNS, SENTS, WORD_TYPE, DEFINITION_EN, DEFINITION_BN, ANTONYMS);
-            dbHelper.addToHistory(ENGLISH, BANGLA);
-            Toast.makeText(getContext(), "called1", Toast.LENGTH_SHORT).show();
-
-
-            //*Changing Save Button Color Based On User Search
-            if (dbHelper.favouritesExists(ENGLISH)) {
-                saveButton.setIcon(requireActivity().getDrawable(R.drawable.ic_baseline_favorite_24));
-                saveButton.setIconTint(ColorStateList.valueOf(Color.RED));
-            } else {
-                saveButton.setIcon(requireActivity().getDrawable(R.drawable.ic_round_favorite_border_24));
-                saveButton.setIconTint(ColorStateList.valueOf(colorNormalSaveButtonTint));
+    private void display(Entry entry, boolean animate) {
+        current = entry;
+        ui.searchError.setVisibility(View.GONE);
+        ui.mainWord.setText(entry.word);
+        ui.translatedWord.setText(entry.meaning);
+        updateHeart();
+        ui.lottieLayoutId.setVisibility(View.GONE);
+        ui.hiddenTranslationLayoutId.setVisibility(View.VISIBLE);
+        detachPages();
+        ui.viewpagerHiddenLayout.setVisibility(entry.fromBangla ? View.GONE : View.VISIBLE);
+        ui.englishResults.setVisibility(entry.fromBangla ? View.VISIBLE : View.GONE);
+        ui.englishLinks.removeAllViews();
+        if (entry.fromBangla) {
+            for (String word : entry.englishLinks) {
+                Chip chip = new Chip(requireContext());
+                chip.setText(word);
+                chip.setCheckable(false);
+                chip.setChipIconResource(R.drawable.ic_round_arrow_right_alt_24);
+                chip.setOnClickListener(v -> {
+                    search.setText(word, false);
+                    search.setSelection(word.length());
+                    submit(word, true);
+                });
+                ui.englishLinks.addView(chip);
             }
-
-            if (PRONUNCIATION != null) {
-                String[] pronsFormatted = PRONUNCIATION.trim().split(",");
-                PRONUNCIATION_ENGLISH = pronsFormatted[0].trim().replaceAll("null", "".trim());
-                PRONUNCIATION_BANGLA = pronsFormatted[pronsFormatted.length - 1].trim().replaceAll("null", "".trim());
-            }
-
-
-            translatedWord.setText(BANGLA + "  ");
-            mainWord.setText(s);
-            mainTextChecker();
-
-            FragmentStateAdapter pagerAdapter = new ScreenSlidePageAdapter(this);
-            viewPager2.setAdapter(pagerAdapter);
-            viewPager2.setPageTransformer(new ZoomOutPageTransformer());
-            new TabLayoutMediator(tabLayout, viewPager2, (tab, position) -> {
-                String tabTitle = null;
-
-                if (position == 0) {
-                    tabTitle = getString(R.string.more);
-                } else if (position == 1) {
-                    tabTitle = getString(R.string.additional);
-                }
-                tab.setText(tabTitle);
-            }).attach();
-
-
-            View view = requireActivity().getWindow().getCurrentFocus();
-            if (view != null) {
-                InputMethodManager manager = (InputMethodManager) requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
-                manager.hideSoftInputFromWindow(view.getWindowToken(), 0);
-            }
-
-
         } else {
-            Toast.makeText(requireActivity(), R.string.nothing_found, Toast.LENGTH_SHORT).show();
-            searchTextLayout.setErrorEnabled(true);
-            searchTextLayout.setError(getString(R.string.wrong_spelling));
-            mainWord.setText(null);
-            animationText.setText(R.string.wrong_word_lottie_speech);
-            mainTextChecker();
+            ui.pager.setAdapter(new Details(this, entry));
+            tabs = new TabLayoutMediator(ui.tabLayoutId, ui.pager, (tab, position) ->
+                    tab.setText(position == 0 && entry.hasMain() ? R.string.more : R.string.additional));
+            tabs.attach();
+            if (!animate && restorePage > 0) ui.pager.setCurrentItem(restorePage, false);
+            ui.tabLayoutId.setVisibility(entry.hasMain() && entry.hasAdditional() ? View.VISIBLE : View.GONE);
         }
+        restorePage = 0;
 
-    }
-
-
-    private void mainTextChecker() {
-        if (mainWord.getText().toString().trim().isEmpty()) {
-            hiddenLayout.setVisibility(View.GONE);
-            viewpagerHiddenLayout.setVisibility(View.GONE);
-            lottieLayout.setVisibility(View.VISIBLE);
-        } else {
-            hiddenLayout.setVisibility(View.VISIBLE);
-            viewpagerHiddenLayout.setVisibility(View.VISIBLE);
-            lottieLayout.setVisibility(View.GONE);
+        if (animate) {
+            View result = ui.hiddenTranslationLayoutId;
+            result.animate().cancel();
+            result.setTranslationY(8 * getResources().getDisplayMetrics().density);
+            result.setAlpha(0.25f);
+            result.animate().translationY(0).alpha(1).setDuration(180)
+                    .setInterpolator(new DecelerateInterpolator()).start();
         }
     }
 
+    private void updateHeart() {
+        ui.fragmentTranslateSaveButton.setIconResource(current.favourite ?
+                R.drawable.ic_baseline_favorite_24 : R.drawable.ic_round_favorite_border_24);
+        ui.fragmentTranslateSaveButton.setIconTint(current.favourite ? ColorStateList.valueOf(Color.RED) : normalTint);
+    }
 
-    @SuppressLint("UseCompatLoadingForDrawables")
-    @Override
-    public void onClick(View view) {
-        int viewId = view.getId();
+    private void toggleFavourite() {
+        Entry item = current;
+        store.run(getViewLifecycleOwner(), () -> store.toggle(item), saved -> {
+            if (current == null || !item.word.equals(current.word)) return;
+            current.favourite = saved;
+            updateHeart();
+            Toast.makeText(requireContext(), saved ? R.string.added_to_favourites :
+                    R.string.removed_from_favourites, Toast.LENGTH_SHORT).show();
+        });
+    }
 
-        if (viewId == R.id.fragment_translate_save_button) {
-            dbHelper.addFavWords(ENGLISH, BANGLA);
-            Toast.makeText(requireActivity(), R.string.added_to_favourites, Toast.LENGTH_SHORT).show();
-            saveButton.setIcon(requireActivity().getDrawable(R.drawable.ic_baseline_favorite_24));
-            saveButton.setIconTint(ColorStateList.valueOf(Color.RED));
-        } else if (viewId == R.id.fragment_translate_speak_button) {
-            textToSpeech = new TextToSpeech(requireActivity(), i -> {
-                if (i == TextToSpeech.SUCCESS) {
-                    textToSpeech.speak(ENGLISH, TextToSpeech.QUEUE_ADD, null, null);
-                    textToSpeech.setLanguage(Locale.ENGLISH);
+    private static final Locale BANGLA = Locale.forLanguageTag("bn-BD");
+    private Locale speechLocale;
+
+    private void listen(String language) {
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language);
+        try {
+            voice.launch(intent);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(requireContext(), R.string.voice_unavailable, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void speak(String text, Locale language) {
+        if (text.isEmpty() || text.equalsIgnoreCase("null")) {
+            Toast.makeText(requireContext(), R.string.pronunciation_not_available, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        pendingSpeech = text;
+        speechLocale = language;
+        if (speechReady) {
+            playSpeech();
+        } else if (speech == null) {
+            speech = new TextToSpeech(requireContext().getApplicationContext(), status -> {
+                if (ui == null || speech == null) return;
+                speechReady = status == TextToSpeech.SUCCESS;
+                if (speechReady) playSpeech();
+                else {
+                    speech.shutdown();
+                    speech = null;
+                    Toast.makeText(requireContext(), R.string.pronunciation_not_available, Toast.LENGTH_SHORT).show();
                 }
             });
-        } else if (viewId == R.id.translated_word) {
-            textToSpeech = new TextToSpeech(requireActivity(), i -> {
-                if (i == TextToSpeech.SUCCESS) {
-                    if (!PRONUNCIATION_BANGLA.trim().isEmpty() && !PRONUNCIATION_BANGLA.trim().equals("")) {
-                        textToSpeech.speak(PRONUNCIATION_BANGLA, TextToSpeech.QUEUE_FLUSH, null, null);
-                        textToSpeech.setLanguage(Locale.ENGLISH);
-                    } else {
-                        Toast.makeText(requireActivity(), R.string.pronunciation_not_available, Toast.LENGTH_SHORT).show();
-                    }
-                }
-            });
-        } else if (viewId == R.id.fragment_translate_copy_button) {
-            String text = mainWord.getText().toString() + " : " + translatedWord.getText().toString();
-            MyMethods.copyToClipboard(requireContext(), text);
-        }
-
-    }
-
-
-    public void recordSearchedData(String englishWord, String banglaWord, String prons,
-                                   String enSyns, String bnSyns, String sents,
-                                   String wordType, String defEn, String defBn, String ants
-    ) {
-        SharedPreferences sharedPreferences = requireActivity().getSharedPreferences(getString(R.string.SHARED_PREFERENCES_APP_PROCESS), Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(getString(R.string.ENGLISH_STR), englishWord);
-        editor.putString(getString(R.string.BANGLA_STR), banglaWord);
-        editor.putString(getString(R.string.PRONS_STR), prons);
-        editor.putString(getString(R.string.EN_SYNS_STR), enSyns);
-        editor.putString(getString(R.string.BN_SYNS_STR), bnSyns);
-        editor.putString(getString(R.string.SENTS_STR), sents);
-        editor.putString(getString(R.string.WORD_TYPE_STR), wordType);
-        editor.putString(getString(R.string.DEFINITION_EN_STR), defEn);
-        editor.putString(getString(R.string.DEFINITION_BN_STR), defBn);
-        editor.putString(getString(R.string.ANTONYMS_STR), ants);
-        editor.apply();
-
-
-        EN_SYNS1 = sharedPreferences.getString(getString(R.string.EN_SYNS_STR), "");
-        BN_SYNS1 = sharedPreferences.getString(getString(R.string.BN_SYNS_STR), "");
-        ANTS1 = sharedPreferences.getString(getString(R.string.ANTONYMS_STR), "");
-        SENTS1 = sharedPreferences.getString(getString(R.string.SENTS_STR), "");
-
-        WORD_TYPE1 = sharedPreferences.getString(getString(R.string.WORD_TYPE_STR), "");
-        DEF_BN1 = sharedPreferences.getString(getString(R.string.DEFINITION_BN_STR), "");
-        DEF_EN1 = sharedPreferences.getString(getString(R.string.DEFINITION_EN_STR), "");
-
-    }
-
-    public int getFragmentState() {
-        int fragmentState;
-
-        if (EN_SYNS1.trim().equals("") && BN_SYNS1.trim().equals("") && ANTS1.trim().equals("") && SENTS1.trim().equals("")
-                && WORD_TYPE1.trim().equals("") && DEF_BN1.trim().equals("") && DEF_EN1.trim().equals("")) {
-            fragmentState = 3;
-        } else if (EN_SYNS1.trim().equals("") && BN_SYNS1.trim().equals("") && ANTS1.trim().equals("") && SENTS1.trim().equals("")) {
-            fragmentState = 1;
-        } else if (WORD_TYPE1.trim().equals("") && DEF_BN1.trim().equals("") && DEF_EN1.trim().equals("")) {
-            fragmentState = 2;
-        } else {
-            fragmentState = 0;
-        }
-
-        return fragmentState;
-    }
-
-    private void updateEndIconVisibility(String text) {
-        if (TextUtils.isEmpty(text)) {
-            voiceInputButton.setVisibility(View.VISIBLE);
-            searchTextLayout.setEndIconVisible(false);
-        } else {
-            voiceInputButton.setVisibility(View.GONE);
-            searchTextLayout.setEndIconVisible(true);
-        }
-
-    }
-
-    private void startVoiceInput() {
-        // Check if the device supports speech recognition
-        if (SpeechRecognizer.isRecognitionAvailable(requireContext())) {
-            // Create an intent to prompt the user for speech input
-            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-
-            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
-
-            // Start the speech recognition activity with the specified intent
-            speechRecognitionLauncher.launch(intent);
-        } else {
-            // Speech recognition is not available on this device, show an error message
-            Toast.makeText(requireContext(), "Speech recognition is not supported on your device.", Toast.LENGTH_SHORT).show();
         }
     }
 
-    private static class ZoomOutPageTransformer implements ViewPager2.PageTransformer {
-        private static final float MIN_SCALE = 0.85f;
-        private static final float MIN_ALPHA = 0.5f;
-
-        @Override
-        public void transformPage(@NonNull @NotNull View page, float position) {
-            int pageWidth = page.getWidth();
-            int pageHeight = page.getHeight();
-
-            if (position < -1) { // [-Infinity,-1)
-                // This page is way off-screen to the left.
-                page.setAlpha(0f);
-
-            } else if (position <= 1) { // [-1,1]
-                // Modify the default slide transition to shrink the page as well
-                float scaleFactor = Math.max(MIN_SCALE, 1 - Math.abs(position));
-                float vertMargin = pageHeight * (1 - scaleFactor) / 2;
-                float horzMargin = pageWidth * (1 - scaleFactor) / 2;
-                if (position < 0) {
-                    page.setTranslationX(horzMargin - vertMargin / 2);
-                } else {
-                    page.setTranslationX(-horzMargin + vertMargin / 2);
-                }
-
-                // Scale the page down (between MIN_SCALE and 1)
-                page.setScaleX(scaleFactor);
-                page.setScaleY(scaleFactor);
-
-                // Fade the page relative to its size.
-                page.setAlpha(MIN_ALPHA + (scaleFactor - MIN_SCALE) / (1 - MIN_SCALE) * (1 - MIN_ALPHA));
-
-            } else { // (1,+Infinity]
-                // This page is way off-screen to the right.
-                page.setAlpha(0f);
-            }
+    private void playSpeech() {
+        speech.setSpeechRate(settings.speed());
+        if (speech.setLanguage(speechLocale) < 0 ||
+                speech.speak(pendingSpeech, TextToSpeech.QUEUE_FLUSH, null, "word") == TextToSpeech.ERROR) {
+            Toast.makeText(requireContext(), R.string.pronunciation_not_available, Toast.LENGTH_SHORT).show();
         }
-
     }
 
-    private class ScreenSlidePageAdapter extends FragmentStateAdapter {
-        public ScreenSlidePageAdapter(TranslationFragment fragmentTranslate) {
-            super(fragmentTranslate);
+    private void detachPages() {
+        if (tabs != null) tabs.detach();
+        tabs = null;
+        if (ui.pager.getAdapter() != null) ui.pager.setAdapter(null);
+    }
+
+    @Override public void onDestroyView() {
+        invalidateSearch();
+        search.dismissDropDown();
+        detachPages();
+        if (speech != null) speech.shutdown();
+        speech = null;
+        speechReady = false;
+        daily = null;
+        search = null;
+        ui = null;
+        super.onDestroyView();
+    }
+
+    private static class Details extends FragmentStateAdapter {
+        private final Entry entry;
+
+        Details(Fragment parent, Entry entry) {
+            super(parent);
+            this.entry = entry;
         }
 
-
-        @NonNull
-        @Override
-        public Fragment createFragment(int position) {
-
-            Fragment returnFragment;
-
-            if (getFragmentState() == 1) {
-                returnFragment = new TranslationInnerFragmentAdditional();
-            } else if (getFragmentState() == 2) {
-                returnFragment = new TranslationInnerFragmentMain();
-            } else if (getFragmentState() == 3) {
-                returnFragment = new TranslationInnerFragmentBlank();
+        @NonNull @Override public Fragment createFragment(int position) {
+            Bundle data = new Bundle();
+            Fragment page;
+            if (position == 0 && entry.hasMain()) {
+                page = new TranslationInnerFragmentMain();
+                data.putString("synonyms", entry.synonyms);
+                data.putString("banglaSynonyms", entry.banglaSynonyms);
+                data.putString("antonyms", entry.antonyms);
+                data.putString("example", entry.example);
+            } else if (entry.hasAdditional()) {
+                page = new TranslationInnerFragmentAdditional();
+                data.putString("type", entry.type);
+                data.putString("definition", entry.definition);
+                data.putString("banglaDefinition", entry.banglaDefinition);
             } else {
-                switch (position) {
-                    case 0:
-                        returnFragment = new TranslationInnerFragmentMain();
-                        break;
-                    case 1:
-                        returnFragment = new TranslationInnerFragmentAdditional();
-                        break;
-                    default:
-                        return null;
-                }
+                page = new TranslationInnerFragmentBlank();
             }
-            return returnFragment;
-
-
+            page.setArguments(data);
+            return page;
         }
 
-        @Override
-        public int getItemCount() {
-            int NUM_PAGES;
-            if (getFragmentState() == 1 || getFragmentState() == 2 || getFragmentState() == 3) {
-                NUM_PAGES = 1;
-            } else {
-                NUM_PAGES = 2;
-            }
-            return NUM_PAGES;
+        @Override public int getItemCount() {
+            return entry.hasMain() && entry.hasAdditional() ? 2 : 1;
         }
     }
-
-
 }

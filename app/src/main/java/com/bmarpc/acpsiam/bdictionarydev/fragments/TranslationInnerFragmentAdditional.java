@@ -1,8 +1,7 @@
 package com.bmarpc.acpsiam.bdictionarydev.fragments;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.ReadingSettings;
 import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -38,56 +37,40 @@ public class TranslationInnerFragmentAdditional extends Fragment {
         defBnLayout = v.findViewById(R.id.definition_bn_layout_id);
 
 
-        getTranslations();
+        int size = new ReadingSettings(requireContext()).textSize();
+        wordType.setTextSize(size);
+        getTranslations(size);
 
         return v;
     }
 
 
 
-    private void getTranslations(){
-        SharedPreferences sharedPreferences = requireActivity().getSharedPreferences(getString(R.string.SHARED_PREFERENCES_APP_PROCESS), Context.MODE_PRIVATE);
-        WORD_TYPE = sharedPreferences.getString(getString(R.string.WORD_TYPE_STR), "");
-        DEF_BN = sharedPreferences.getString(getString(R.string.DEFINITION_BN_STR), "");
-        DEF_EN = sharedPreferences.getString(getString(R.string.DEFINITION_EN_STR), "");
+    private void getTranslations(int size){
+        WORD_TYPE = requireArguments().getString("type", "");
+        DEF_EN = requireArguments().getString("definition", "");
+        DEF_BN = requireArguments().getString("banglaDefinition", "");
+
 
 
         wordType.setText(WORD_TYPE);
 
 
-        if (DEF_BN != null) {
-            String[] formatted = DEF_BN.trim().split(";");
-
-            int x = 0;
-            do {
-                View child = getLayoutInflater().inflate(R.layout.extra_sentences_layout, defBnLayout, false);
-                defBnLayout.addView(child);
-                MaterialTextView defBn = child.findViewById(R.id.sentences_id_inflate);
-                defBn.setText(Html.fromHtml(formatted[x].trim(), Html.FROM_HTML_MODE_COMPACT));
-                x++;
-            } while (x < formatted.length);
-        }
-
-        if (DEF_EN != null) {
-            String[] formatted = DEF_EN.trim().split("\\.;");
-
-            int x = 0;
-            do {
-                View child = getLayoutInflater().inflate(R.layout.extra_sentences_layout, defEnLayout, false);
-                defEnLayout.addView(child);
-                MaterialTextView defEn = child.findViewById(R.id.sentences_id_inflate);
-                defEn.setText(Html.fromHtml(formatted[x].trim(), Html.FROM_HTML_MODE_COMPACT));
-                x++;
-            } while (x < formatted.length);
-        }
-
-
+        showDefinitions(defBnLayout, DEF_BN, ";", size);
+        showDefinitions(defEnLayout, DEF_EN, "\\.;", size);
         validateFields();
     }
 
-
-
-
+    private void showDefinitions(LinearLayout parent, String text, String separator, int size) {
+        if (text.isEmpty()) return;
+        for (String definition : text.trim().split(separator)) {
+            View child = getLayoutInflater().inflate(R.layout.extra_sentences_layout, parent, false);
+            MaterialTextView label = child.findViewById(R.id.sentences_id_inflate);
+            label.setTextSize(size);
+            label.setText(Html.fromHtml(definition.trim(), Html.FROM_HTML_MODE_COMPACT));
+            parent.addView(child);
+        }
+    }
 
     private void validateFields() {
         if (wordType.getText().toString().trim().equals("")) {

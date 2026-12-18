@@ -1,0 +1,25 @@
+<resources>
+    <style name="QuickWindow" parent="Blue_AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="QuickOverlay" parent="">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+    </style>
+    <string name="open_drawer">Navigation menu</string>
+    <string name="quick_title">Quick lookup</string>
+    <string name="quick_help">Select text in another app and choose BDictionary from the selection menu or Share. Tap a word in a longer selection to look it up. Only opening a full entry can add it to history.</string>
+    <string name="quick_saved">Saved</string>
+    <string name="quick_choose">Tap a word to look it up</string>
+    <string name="quick_loading">Looking up…</string>
+    <string name="quick_shorter">Select a word or a short passage, up to 500 characters.</string>
+    <string name="quick_close">Close lookup</string>
+    <string name="quick_summary">Look up words while reading in other apps</string>
+    <string name="quick_try">Try it</string>
+</resources>

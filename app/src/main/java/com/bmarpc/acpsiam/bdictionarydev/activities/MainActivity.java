@@ -1,295 +1,155 @@
 package com.bmarpc.acpsiam.bdictionarydev.activities;
 
-
 import android.animation.Animator;
+import android.animation.ValueAnimator;
+import androidx.lifecycle.ViewModelProvider;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.ThemeTransition;
 import android.animation.AnimatorListenerAdapter;
-import android.annotation.SuppressLint;
 import android.content.SharedPreferences;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.database.Cursor;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.FrameLayout;
+import androidx.activity.OnBackPressedCallback;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
-import androidx.fragment.app.FragmentTransaction;
 
 import com.airbnb.lottie.LottieAnimationView;
+import com.bmarpc.acpsiam.bdictionarydev.BuildConfig;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.PlayUpdates;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
 import com.bmarpc.acpsiam.bdictionarydev.R;
 import com.bmarpc.acpsiam.bdictionarydev.fragments.DeveloperContactFragment;
 import com.bmarpc.acpsiam.bdictionarydev.fragments.FavouritesFragment;
 import com.bmarpc.acpsiam.bdictionarydev.fragments.HistoryFragment;
-import com.bmarpc.acpsiam.bdictionarydev.fragments.IdiomsFragment;
+import com.bmarpc.acpsiam.bdictionarydev.fragments.PhraseFragment;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.Source;
 import com.bmarpc.acpsiam.bdictionarydev.fragments.PreferenceScreenFragment;
-import com.bmarpc.acpsiam.bdictionarydev.fragments.PrepositionsFragment;
-import com.bmarpc.acpsiam.bdictionarydev.fragments.ProverbsFragment;
 import com.bmarpc.acpsiam.bdictionarydev.fragments.QuizFragment;
 import com.bmarpc.acpsiam.bdictionarydev.fragments.TranslationFragment;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelper;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelperIdioms;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelperPrepositions;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelperProverbs;
 import com.bmarpc.acpsiam.bdictionarydev.helpers.LanguageHelper;
-import com.bmarpc.acpsiam.bdictionarydev.otherclasses.LibraryModel;
 import com.bmarpc.acpsiam.bdictionarydev.otherclasses.MyMethods;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.navigation.NavigationView;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.Random;
-
 
 public class MainActivity extends AppCompatActivity {
     SharedPreferences sharedPreferences;
-    SharedPreferences.Editor sharedPreferenceEditor;
-    static BottomNavigationView bottomNavigationView;
-    FrameLayout fragmentLayout;
-    static DrawerLayout drawerLayout;
+    private PlayUpdates updates;
+    private ValueAnimator transition;
+    private ThemeTransition themeTransition;
+    BottomNavigationView bottomNavigationView;
+    private boolean home = true;
+    DrawerLayout drawerLayout;
     NavigationView navigationView;
-    MaterialButton drawerButton, aboutButton;
+    MaterialButton drawerButton;
     LottieAnimationView darkLightToggle;
-    static LottieAnimationView loveLottie;
 
+    TextView sideNavTextViewAppVersion, activityHeaderTextview;
 
-//    MaterialButton sideNavSignIn, sideNavSignUp, sideNavSignOut;
-    TextView sideNavTextViewTitle, sideNavTextViewAppVersion, activityHeaderTextview;
+    static final String EXTRA_ENTRY = "quick_entry";
 
+    static int selectedTheme(android.content.Context context, SharedPreferences prefs) {
+        boolean dark = prefs.getBoolean(context.getString(R.string.THEME_STATE), true);
+        String color = prefs.getString(context.getString(R.string.SELECTED_THEME_COLOR), "BLUE");
+        switch (color) {
+            case "CYAN": return dark ? R.style.Cyan_AppTheme_Dark : R.style.Cyan_AppTheme;
+            case "PURPLE": return dark ? R.style.Purple_AppTheme_Dark : R.style.Purple_AppTheme;
+            case "LIME": return dark ? R.style.Lime_AppTheme_Dark : R.style.Lime_AppTheme;
+            case "CORAL": return dark ? R.style.Coral_AppTheme_Dark : R.style.Coral_AppTheme;
+            case "VIOLET": return dark ? R.style.Violet_AppTheme_Dark : R.style.Violet_AppTheme;
+            case "INDIGO": return dark ? R.style.Indigo_AppTheme_Dark : R.style.Indigo_AppTheme;
+            case "MINT_GREEN": return dark ? R.style.Mint_Green_AppTheme_Dark : R.style.Mint_Green_AppTheme;
+            case "GOLDEN_YELLOW": return dark ? R.style.Golden_Yellow_AppTheme_Dark : R.style.Golden_Yellow_AppTheme;
+            case "ORANGE": return dark ? R.style.Orange_AppTheme_Dark : R.style.Orange_AppTheme;
+            case "RED": return dark ? R.style.Red_AppTheme_Dark : R.style.Red_AppTheme;
+            default: return dark ? R.style.Blue_AppTheme_Dark : R.style.Blue_AppTheme;
+        }
+    }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        sharedPreferences = getSharedPreferences(getString(R.string.SHARED_PREFERENCES_APP_PROCESS), MODE_PRIVATE);
+        setTheme(selectedTheme(this, sharedPreferences));
         super.onCreate(savedInstanceState);
-
-        //*Set the language based on user's previous preference
         LanguageHelper.setLocale(this, LanguageHelper.getCurrentLocalePref(this));
 
-
-        //*Initializing important Shared Preferences
-        sharedPreferences = getSharedPreferences(getString(R.string.SHARED_PREFERENCES_APP_PROCESS), MODE_PRIVATE);
-        sharedPreferenceEditor = sharedPreferences.edit();
-
-        //Currently chosen Theme by user
-        String currentTheme = sharedPreferences.getString(getString(R.string.SELECTED_THEME_COLOR),
-                getString(R.string.PREFERRED_COLOR_BLUE));
-
-        // Check if it's a night theme
-        if (nightTheme()) {
-            // Night theme is enabled
-            // Set the appropriate theme based on the current selected theme
-            switch (currentTheme) {
-                case "CYAN":
-                    setTheme(R.style.Cyan_AppTheme_Dark); // Apply the dark version of the "CYAN" theme
-                    break;
-                case "PURPLE":
-                    setTheme(R.style.Purple_AppTheme_Dark); // Apply the dark version of the "PURPLE" theme
-                    break;
-                case "LIME":
-                    setTheme(R.style.Lime_AppTheme_Dark); // Apply the dark version of the "LIME" theme
-                    break;
-                case "CORAL":
-                    setTheme(R.style.Coral_AppTheme_Dark); // Apply the dark version of the "CORAL" theme
-                    break;
-                case "VIOLET":
-                    setTheme(R.style.Violet_AppTheme_Dark); // Apply the dark version of the "VIOLET" theme
-                    break;
-                case "INDIGO":
-                    setTheme(R.style.Indigo_AppTheme_Dark); // Apply the dark version of the "INDIGO" theme
-                    break;
-                case "MINT_GREEN":
-                    setTheme(R.style.Mint_Green_AppTheme_Dark); // Apply the dark version of the "GREEN" theme
-                    break;
-                case "GOLDEN_YELLOW":
-                    setTheme(R.style.Golden_Yellow_AppTheme_Dark); // Apply the dark version of the "YELLOW" theme
-                    break;
-                case "ORANGE":
-                    setTheme(R.style.Orange_AppTheme_Dark); // Apply the dark version of the "ORANGE" theme
-                    break;
-                case "RED":
-                    setTheme(R.style.Red_AppTheme_Dark); // Apply the dark version of the "RED" theme
-                    break;
-                default:
-                    // Default theme if the color name is not recognized
-                    setTheme(R.style.Blue_AppTheme_Dark);
-                    break;
-
-            }
-        } else {
-            // Night theme is not enabled (day theme)
-            // Set the appropriate theme based on the current selected theme
-            switch (currentTheme) {
-                case "CYAN":
-                    setTheme(R.style.Cyan_AppTheme); // Apply the dark version of the "CYAN" theme
-                    break;
-                case "PURPLE":
-                    setTheme(R.style.Purple_AppTheme); // Apply the dark version of the "PURPLE" theme
-                    break;
-                case "LIME":
-                    setTheme(R.style.Lime_AppTheme); // Apply the dark version of the "LIME" theme
-                    break;
-                case "CORAL":
-                    setTheme(R.style.Coral_AppTheme); // Apply the dark version of the "CORAL" theme
-                    break;
-                case "VIOLET":
-                    setTheme(R.style.Violet_AppTheme); // Apply the dark version of the "VIOLET" theme
-                    break;
-                case "INDIGO":
-                    setTheme(R.style.Indigo_AppTheme); // Apply the dark version of the "INDIGO" theme
-                    break;
-                case "MINT_GREEN":
-                    setTheme(R.style.Mint_Green_AppTheme); // Apply the dark version of the "GREEN" theme
-                    break;
-                case "GOLDEN_YELLOW":
-                    setTheme(R.style.Golden_Yellow_AppTheme); // Apply the dark version of the "YELLOW" theme
-                    break;
-                case "ORANGE":
-                    setTheme(R.style.Orange_AppTheme); // Apply the dark version of the "ORANGE" theme
-                    break;
-                case "RED":
-                    setTheme(R.style.Red_AppTheme); // Apply the dark version of the "RED" theme
-                    break;
-                default:
-                    // Default theme if the color name is not recognized
-                    setTheme(R.style.Blue_AppTheme);
-                    break;
-
-            }
-        }
-
-
-
-        MyMethods.makeStatusBarTransparent(MainActivity.this); //*Decorating the status bar
         setContentView(R.layout.activity_main);
-
-        boolean dictionaryLoaded = sharedPreferences.getBoolean(getString(R.string.DICTIONARY_ADAPTERS_LOADED_BOOLEAN), false);
-        if (!dictionaryLoaded){
-            // Execute the background task
-            bgTask();
-        }
-
-
+        MyMethods.applyInsets(this, true);
+        updates = new PlayUpdates(this, BuildConfig.DEBUG ? null : AppUpdateManagerFactory.create(this));
 
         //*Finding IDs
         activityHeaderTextview = findViewById(R.id.activity_header_title_text_view_id);
         bottomNavigationView = findViewById(R.id.bottom_navigation_view_id);
-        fragmentLayout = findViewById(R.id.fragment_layout_id);
+
         drawerLayout = findViewById(R.id.drawer_layout_id);
         navigationView = findViewById(R.id.side_navigation_view_id);
+        drawerLayout.setDrawerTitle(GravityCompat.START, getString(R.string.open_drawer));
+        drawerLayout.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
+            private boolean opening;
+
+            @Override public void onDrawerSlide(View panel, float offset) {
+                if (!opening && offset > 0) {
+                    opening = true;
+                    androidx.core.view.WindowCompat.getInsetsController(getWindow(), panel)
+                            .hide(androidx.core.view.WindowInsetsCompat.Type.ime());
+                }
+                if (offset == 0) opening = false;
+            }
+        });
         drawerButton = findViewById(R.id.drawer_button_id);
         darkLightToggle = findViewById(R.id.dark_light_toggle_button_id);
-        aboutButton = findViewById(R.id.about_button_id);
-        loveLottie = findViewById(R.id.love_lottie_id);
 
-
-        //*Not Implemented Methods Yet
-        //ToDo: Implement Methods for user authentication
-        /*
-        sideNavSignIn = navigationView.getHeaderView(0).findViewById(R.id.side_nav_button_sign_in);
-        sideNavSignUp = navigationView.getHeaderView(0).findViewById(R.id.side_nav_button_sign_up);
-        sideNavSignOut = navigationView.getHeaderView(0).findViewById(R.id.side_nav_button_sign_out);
-        */
-
-        sideNavTextViewTitle = navigationView.getHeaderView(0).findViewById(R.id.side_nav_title_textview_id);
         sideNavTextViewAppVersion = navigationView.getHeaderView(0).findViewById(R.id.side_nav_app_version_textview_id);
+        sideNavTextViewAppVersion.setText(getString(R.string.version_format, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
+        sideNavTextViewAppVersion.setVisibility(View.VISIBLE);
 
-        // Generate a random number between 0 and 3 (inclusive)
-        // Just an easter egg to show the version number
-        int randomNumber = new Random().nextInt(3);
-        if (randomNumber == 0) {
-            // Show the TextView
-            sideNavTextViewAppVersion.setVisibility(View.VISIBLE);
-        } else {
-            // Hide the TextView
-            sideNavTextViewAppVersion.setVisibility(View.GONE);
-        }
-
-        sideNavTextViewTitle.setOnLongClickListener(v -> {
-            sideNavTextViewAppVersion.setVisibility(View.VISIBLE);
-
-            // Hide it after 4 seconds
-            new Handler().postDelayed(() -> sideNavTextViewAppVersion.setVisibility(View.GONE), 4000);
-
-            return true;
-        });
-
-
-        //Getting the app's version name and code
-        PackageInfo packageInfo;
-        try {
-            packageInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-        String versionName = packageInfo.versionName;
-        int versionCode = packageInfo.versionCode;
-        sideNavTextViewAppVersion.setText("v" + versionCode + " - " + versionName);
-
-
-        //*Theme preferences
-        darkLightToggle.setProgress(nightTheme() ? 1 : 0); //*Set theme according to users previous preference
+        themeTransition = new ViewModelProvider(this).get(ThemeTransition.class);
+        darkLightToggle.setSaveEnabled(false);
+        darkLightToggle.setContentDescription(getString(nightTheme() ? R.string.switch_light : R.string.switch_dark));
+        transition = themeTransition.reveal(this, darkLightToggle, nightTheme());
+        // A tap before the JSON has loaded must not silently skip the switch animation.
         darkLightToggle.setOnClickListener(view -> {
-            darkLightToggle.animate();
-            darkLightToggle.setSpeed(nightTheme() ? -1 : 1);
-            saveThemeState(!nightTheme());
-
-            int themeResId = 0;
-            switch (currentTheme) {
-                case "CYAN":
-                    themeResId = nightTheme() ? R.style.Cyan_AppTheme_Dark : R.style.Cyan_AppTheme;
-                    break;
-                case "PURPLE":
-                    themeResId = nightTheme() ? R.style.Purple_AppTheme_Dark : R.style.Purple_AppTheme;
-                    break;
-                case "LIME":
-                    themeResId = nightTheme() ? R.style.Lime_AppTheme_Dark : R.style.Lime_AppTheme;
-                    break;
-                case "CORAL":
-                    themeResId = nightTheme() ? R.style.Coral_AppTheme_Dark : R.style.Coral_AppTheme;
-                    break;
-                case "VIOLET":
-                    themeResId = nightTheme() ? R.style.Violet_AppTheme_Dark : R.style.Violet_AppTheme;
-                    break;
-                case "INDIGO":
-                    themeResId = nightTheme() ? R.style.Indigo_AppTheme_Dark : R.style.Indigo_AppTheme;
-                    break;
-                case "MINT_GREEN":
-                    themeResId = nightTheme() ? R.style.Mint_Green_AppTheme_Dark : R.style.Mint_Green_AppTheme;
-                    break;
-                case "GOLDEN_YELLOW":
-                    themeResId = nightTheme() ? R.style.Golden_Yellow_AppTheme_Dark : R.style.Golden_Yellow_AppTheme;
-                    break;
-                case "ORANGE":
-                    themeResId = nightTheme() ? R.style.Orange_AppTheme_Dark : R.style.Orange_AppTheme;
-                    break;
-                case "RED":
-                    themeResId = nightTheme() ? R.style.Red_AppTheme_Dark : R.style.Red_AppTheme;
-                    break;
-                default:
-                    // Default theme if the color name is not recognized
-                    themeResId = nightTheme() ? R.style.Blue_AppTheme_Dark : R.style.Blue_AppTheme;
-                    break;
-            }
-            if (themeResId != 0) {
-                setTheme(themeResId);
-                //*Recreate/Restart the activity to make the theme change effect take place
-                MyMethods.restartActivityLongTransition(MainActivity.this);
+            if (getSupportFragmentManager().isStateSaved()) return;
+            if (darkLightToggle.getComposition() != null || !ThemeTransition.motionEnabled(this)) {
+                toggleMode();
+            } else {
+                darkLightToggle.setEnabled(false);
+                darkLightToggle.addLottieOnCompositionLoadedListener(composition -> {
+                    if (!isDestroyed() && !isFinishing()) toggleMode();
+                });
             }
         });
 
-
-        selectFragment(new TranslationFragment(), true, "BDictionary"); //*Set Translation as the default fragment
-        bottomNavigationView.setSelectedItemId(R.id.bottom_nav_translate); //*Set Translation menu as the default item selected
+        if (savedInstanceState == null) {
+            String word = getIntent().getStringExtra(EXTRA_ENTRY);
+            selectFragment(word == null ? new TranslationFragment()
+                    : TranslationFragment.forSavedWord(word, true), true, "BDictionary");
+            bottomNavigationView.setSelectedItemId(R.id.bottom_nav_translate);
+        } else {
+            activityHeaderTextview.setText(getSupportFragmentManager().findFragmentById(R.id.fragment_layout_id)
+                    instanceof PreferenceScreenFragment ? getString(R.string.nav_drawer_settings)
+                    : savedInstanceState.getCharSequence("title"));
+            home = savedInstanceState.getBoolean("home");
+            bottomNavigationView.setVisibility(home ? View.VISIBLE : View.GONE);
+        }
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                } else if (!home) {
+                    bottomNavigationView.setSelectedItemId(R.id.bottom_nav_translate);
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                }
+            }
+        });
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.bottom_nav_favourites) {
@@ -299,12 +159,8 @@ public class MainActivity extends AppCompatActivity {
             } else if (itemId == R.id.bottom_nav_history) {
                 selectFragment(new HistoryFragment(), true, "BDictionary");
             }
-            sharedPreferenceEditor.apply();
             return true;
         });
-
-
-
 
         drawerButton.setOnClickListener(view -> drawerLayout.openDrawer(GravityCompat.START)); //*Open the side navigation drawer
 
@@ -312,13 +168,13 @@ public class MainActivity extends AppCompatActivity {
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_drawer_home_id) {
-                selectFragment(new TranslationFragment(), true, "BDictionary");
+                bottomNavigationView.setSelectedItemId(R.id.bottom_nav_translate);
             } else if (itemId == R.id.nav_drawer_idioms_id) {
-                selectFragment(new IdiomsFragment(), false, getString(R.string.nav_drawer_idioms));
+                selectFragment(PhraseFragment.create(Source.IDIOMS), false, getString(R.string.nav_drawer_idioms));
             } else if (itemId == R.id.nav_drawer_proverbs_id) {
-                selectFragment(new ProverbsFragment(), false, getString(R.string.nav_drawer_proverbs));
+                selectFragment(PhraseFragment.create(Source.PROVERBS), false, getString(R.string.nav_drawer_proverbs));
             } else if (itemId == R.id.nav_drawer_prepositions_id) {
-                selectFragment(new PrepositionsFragment(), false, getString(R.string.nav_drawer_prepositions));
+                selectFragment(PhraseFragment.create(Source.PREPOSITIONS), false, getString(R.string.nav_drawer_prepositions));
             } else if (itemId == R.id.nav_drawer_developer_info_id) {
                 selectFragment(new DeveloperContactFragment(), false, getString(R.string.nav_drawer_developer_info));
             } else if (itemId == R.id.nav_drawer_settings_id) {
@@ -327,19 +183,21 @@ public class MainActivity extends AppCompatActivity {
                 MyMethods.simpleMaterialDialogue(this, R.drawable.ic_round_copyright_24, R.string.copyright_notice, R.string.copyright_notice_app_dialog);
             } else if (itemId == R.id.nav_drawer_disclaimer_id) {
                 MyMethods.simpleMaterialDialogue(this, R.drawable.ic_round_history_edu_24, R.string.nav_drawer_disclaimer, R.string.disclaimer_app_dialog);
-            } else if (itemId == R.id.nav_drawer_about_id) {
-                MyMethods.simpleMaterialDialogue(this, R.drawable.img_dev_transparent, R.string.nav_drawer_about, R.string.dev_info);
             } else if (itemId == R.id.nav_drawer_quiz_id) {
                 selectFragment(new QuizFragment(), false, getString(R.string.nav_drawer_quiz));
             }
             return true;
         });
 
-
     }
 
-
-
+    public void openSavedWord(String word, boolean fromFavourites) {
+        if (getSupportFragmentManager().isStateSaved()) return;
+        // Mark the tab directly so its listener does not first create an empty search screen.
+        bottomNavigationView.getMenu().findItem(R.id.bottom_nav_translate).setChecked(true);
+        navigationView.setCheckedItem(R.id.nav_drawer_home_id);
+        selectFragment(TranslationFragment.forSavedWord(word, fromFavourites), true, "BDictionary");
+    }
 
     public void selectFragment(Fragment fragment, boolean homeFragment, String title) {
 
@@ -350,28 +208,11 @@ public class MainActivity extends AppCompatActivity {
             drawerLayout.close();
         }
 
-
-
-
-        findViewById(R.id.dictionary_load_progress_bar_id).setVisibility(View.VISIBLE);
-        new Handler().postDelayed(() -> {
-            findViewById(R.id.dictionary_load_progress_bar_id).setVisibility(View.GONE);
-            FragmentManager fragmentManager = getSupportFragmentManager();
-            FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
-
-            // Set custom animations for fragment transition
-            fragmentTransaction.setCustomAnimations(R.anim.anime_fade_in, R.anim.anime_fade_out);
-
-            // Replace the current fragment with the new fragment
-            fragmentTransaction.replace(R.id.fragment_layout_id, fragment);
-            fragmentTransaction.commit();
-        }, 250);
-
-
-
-
-
-
+        getSupportFragmentManager().beginTransaction()
+                .setReorderingAllowed(true)
+                .setCustomAnimations(R.anim.anime_fade_in, R.anim.anime_fade_out)
+                .replace(R.id.fragment_layout_id, fragment)
+                .commit();
 
         // Hide the BottomNavigationView if it's not the home fragment
         if (!homeFragment) {
@@ -402,136 +243,56 @@ public class MainActivity extends AppCompatActivity {
                     .start();
         }
 
-
-        // Store the boolean value indicating if the selected fragment is the home fragment
-        sharedPreferenceEditor.putBoolean(getString(R.string.HOME_FRAGMENT_BOOLEAN), homeFragment);
-        sharedPreferenceEditor.apply();
+        home = homeFragment;
     }
-
-
-
 
     private boolean nightTheme() {
         // Retrieve the current theme state from shared preferences
         return sharedPreferences.getBoolean(getString(R.string.THEME_STATE), true);
     }
 
-    private void saveThemeState(Boolean state) {
-        // Save the theme state to shared preferences
-        sharedPreferenceEditor.putBoolean(getString(R.string.THEME_STATE), state);
-        sharedPreferenceEditor.apply();
+    private void toggleMode() {
+        if (getSupportFragmentManager().isStateSaved()) {
+            darkLightToggle.setEnabled(true);
+            return;
+        }
+        boolean dark = nightTheme();
+        darkLightToggle.setEnabled(false);
+        themeTransition.capture(this, darkLightToggle, dark);
+        sharedPreferences.edit().putBoolean(getString(R.string.THEME_STATE), !dark).apply();
+        recreate();
+    }
+
+    public void changePalette(String color) {
+        if (getSupportFragmentManager().isStateSaved()) return;
+        themeTransition.capture(this, null, nightTheme());
+        sharedPreferences.edit().putString(getString(R.string.SELECTED_THEME_COLOR), color).apply();
+        recreate();
+    }
+
+    public void checkForUpdates() {
+        updates.check(true);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        updates.resume();
+    }
+
+    @Override protected void onPause() {
+        updates.pause();
+        super.onPause();
+    }
+
+    @Override protected void onDestroy() {
+        if (transition != null) transition.cancel();
+        super.onDestroy();
     }
 
     @Override
-    public void onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            // If the drawer is open, close it
-            drawerLayout.closeDrawer(GravityCompat.START);
-        } else if (!sharedPreferences.getBoolean(getString(R.string.HOME_FRAGMENT_BOOLEAN), true)) {
-            // If the current fragment is not the home fragment, navigate to the home fragment
-            selectFragment(new TranslationFragment(), true, "BDictionary");
-
-            // Animate and show the bottom navigation view
-            bottomNavigationView.animate()
-                    .alpha(1.0f)
-                    .setDuration(200)
-                    .setInterpolator(new AccelerateDecelerateInterpolator())
-                    .setListener(new AnimatorListenerAdapter() {
-                        @Override
-                        public void onAnimationEnd(Animator animation) {
-                            super.onAnimationEnd(animation);
-                            bottomNavigationView.setVisibility(View.VISIBLE);
-                        }
-                    })
-                    .start();
-
-            // Set the selected item in the bottom navigation view to the home fragment
-            bottomNavigationView.setSelectedItemId(R.id.bottom_nav_translate);
-        } else {
-            // If the current fragment is the home fragment, perform the default back button behavior
-            super.onBackPressed();
-
-            // Finish all activities and exit the app
-            ActivityCompat.finishAffinity(this);
-            finishAndRemoveTask();
-            System.exit(0);
-        }
+    protected void onSaveInstanceState(Bundle out) {
+        out.putCharSequence("title", activityHeaderTextview.getText());
+        out.putBoolean("home", home);
+        super.onSaveInstanceState(out);
     }
-
-
-
-    private void bgTask() {
-        findViewById(R.id.dictionary_load_progress_bar_id).setVisibility(View.VISIBLE);
-
-        new Thread(() -> {
-            DBHelper dbHelper = new DBHelper(this);
-            DBHelperIdioms dbHelperIdioms = new DBHelperIdioms(this);
-            DBHelperProverbs dbHelperProverbs = new DBHelperProverbs(this);
-            DBHelperPrepositions dbHelperPrepositions = new DBHelperPrepositions(this);
-
-            LinkedHashSet<String> enWordsUniques = new LinkedHashSet<>();
-            ArrayList<String> idiomsArrayList = new ArrayList<>();
-            ArrayList<String> proverbsArrayList = new ArrayList<>();
-            ArrayList<String> prepositionsArrayList = new ArrayList<>();
-
-            // Retrieve data from the database
-            Cursor cursor = dbHelper.fetchEnWordsDatabase();
-            Cursor idiomCursor = dbHelperIdioms.fetchEnIdiomsDatabase();
-            Cursor proverbsCursor = dbHelperProverbs.fetchEnBnProverbsDatabase();
-            Cursor prepositionsCursor = dbHelperPrepositions.fetchEnPrepositionsDatabase();
-
-            // Process data and extract unique words
-            while (cursor.moveToNext()) {
-                enWordsUniques.add(cursor.getString(0));
-            }
-            while (idiomCursor.moveToNext()) {
-//                String idiom = idiomCursor.getString(0) + " (IDIOM)";
-                String idiom = idiomCursor.getString(0);
-                enWordsUniques.add(idiom);
-                idiomsArrayList.add(idiom);
-            }
-            while (proverbsCursor.moveToNext()) {
-//                String proverbs = proverbsCursor.getString(0) + " (PROVERB)";
-                String proverbs = proverbsCursor.getString(0);
-                enWordsUniques.add(proverbs);
-                proverbsArrayList.add(proverbs);
-            }
-            while (prepositionsCursor.moveToNext()) {
-//                String prepositions = prepositionsCursor.getString(0) + " (PREPOSITION)";
-                String prepositions = prepositionsCursor.getString(0);
-                enWordsUniques.add(prepositions);
-                prepositionsArrayList.add(prepositions);
-            }
-
-            // Close the cursors
-            cursor.close();
-            idiomCursor.close();
-            proverbsCursor.close();
-            prepositionsCursor.close();
-
-            // Convert the set of unique words to an ArrayList
-            ArrayList<String> enWords = new ArrayList<>(enWordsUniques);
-
-            LibraryModel libraryModel = new LibraryModel();
-            libraryModel.setAllEnWordsArrayList(enWords);
-            libraryModel.setIdiomsArrayList(idiomsArrayList);
-            libraryModel.setProverbsArrayList(proverbsArrayList);
-            libraryModel.setPrepositionsArrayList(prepositionsArrayList);
-
-            sharedPreferenceEditor.putBoolean(getString(R.string.DICTIONARY_ADAPTERS_LOADED_BOOLEAN), true);
-
-            // Perform UI operations on the main thread once the background process is done
-            runOnUiThread(() -> {
-                // Display a toast indicating the dictionary is loaded
-                Toast.makeText(MainActivity.this, R.string.dictionary_loaded, Toast.LENGTH_SHORT).show();
-
-                // Hide the dictionary load progress bar
-                findViewById(R.id.dictionary_load_progress_bar_id).setVisibility(View.GONE);
-
-                // Select the translation fragment as the active fragment
-                selectFragment(new TranslationFragment(), true, "BDictionary");
-            });
-        }).start();
-    }
-
 }

@@ -1,29 +1,23 @@
 package com.bmarpc.acpsiam.bdictionarydev.fragments;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bmarpc.acpsiam.bdictionarydev.R;
 import com.bmarpc.acpsiam.bdictionarydev.adapters.RecyclerViewSectionedAdapter;
-import com.bmarpc.acpsiam.bdictionarydev.otherclasses.LibraryModel;
-
-import java.util.ArrayList;
-import java.util.List;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.DictionaryStore;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.Source;
 
 public class ViewpagerSectionedFragment extends Fragment {
-
-    private RecyclerView recyclerView;
-    private RecyclerViewSectionedAdapter recyclerViewSectionedAdapter;
-    private List<String> sectionDataList;
-    String datasetType;
+    public ViewpagerSectionedFragment() {
+        super(R.layout.fragment_view_pager_sectioned);
+    }
 
     public static ViewpagerSectionedFragment newInstance(String section, String datasetType) {
         ViewpagerSectionedFragment fragment = new ViewpagerSectionedFragment();
@@ -34,65 +28,21 @@ public class ViewpagerSectionedFragment extends Fragment {
         return fragment;
     }
 
-
-
-
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
-
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_view_pager_sectioned, container, false);
-
-        recyclerView = view.findViewById(R.id.recyclerView_idioms);
-        LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext());
-        recyclerView.setLayoutManager(layoutManager);
-
-
-
-        String section = getArguments().getString("section");
-        datasetType = getArguments().getString("datasetType");
-        sectionDataList = getSectionItems(section);
-
-        recyclerViewSectionedAdapter = new RecyclerViewSectionedAdapter(getActivity(), sectionDataList, datasetType);
-        recyclerView.setAdapter(recyclerViewSectionedAdapter);
-
-
-
-
-        return view;
-    }
-
-
-
-    private List<String> getSectionItems(String section) {
-
-        List<String> datasetArray = new ArrayList<>();
-
-        switch (datasetType){
-            case "prepositions":
-                datasetArray = LibraryModel.prepositionsArrayList;
-                break;
-
-            case "idioms":
-                datasetArray = LibraryModel.idiomsArrayList;
-                break;
-
-            case "proverbs":
-                datasetArray = LibraryModel.proverbsArrayList;
-                break;
-        }
-
-        List<String> sectionItems = new ArrayList<>();
-        for (String item : datasetArray) {
-            if (item.startsWith(section)) {
-                sectionItems.add(item);
-            }
-        }
-        return sectionItems;
+    @Override public void onViewCreated(@NonNull View view, Bundle state) {
+        RecyclerView list = view.findViewById(R.id.recyclerView_idioms);
+        list.setLayoutManager(new LinearLayoutManager(requireContext()));
+        String section = requireArguments().getString("section");
+        Source source = Source.valueOf(requireArguments().getString("datasetType"));
+        DictionaryStore store = DictionaryStore.get(requireContext());
+        store.run(getViewLifecycleOwner(), () -> store.section(source, section), items -> {
+            RecyclerViewSectionedAdapter adapter = new RecyclerViewSectionedAdapter(items, item ->
+                    store.run(getViewLifecycleOwner(), () -> store.toggle(item), saved -> {
+                        item.favourite = saved;
+                        list.getAdapter().notifyItemChanged(items.indexOf(item));
+                        Toast.makeText(requireContext(), saved ? R.string.added_to_favourites :
+                                R.string.removed_from_favourites, Toast.LENGTH_SHORT).show();
+                    }));
+            list.setAdapter(adapter);
+        });
     }
 }

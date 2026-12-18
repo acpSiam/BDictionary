@@ -1,0 +1,12 @@
+<resources>
+    <string name="open_drawer">নেভিগেশন মেনু</string>
+    <string name="quick_title">দ্রুত অনুসন্ধান</string>
+    <string name="quick_help">অন্য অ্যাপে লেখা নির্বাচন করে মেনু বা শেয়ার থেকে BDictionary বেছে নিন। একাধিক শব্দ থাকলে যেকোনো শব্দে ট্যাপ করে অর্থ দেখুন। শুধু বিস্তারিত খুললেই শব্দটি ইতিহাসে যোগ হতে পারে।</string>
+    <string name="quick_saved">সংরক্ষিত</string>
+    <string name="quick_choose">অর্থ দেখতে একটি শব্দে ট্যাপ করুন</string>
+    <string name="quick_loading">খোঁজা হচ্ছে…</string>
+    <string name="quick_shorter">একটি শব্দ বা সর্বোচ্চ ৫০০ অক্ষরের লেখা নির্বাচন করুন।</string>
+    <string name="quick_close">অনুসন্ধান বন্ধ করুন</string>
+    <string name="quick_summary">অন্য অ্যাপে পড়ার সময় শব্দের অর্থ দেখুন</string>
+    <string name="quick_try">দেখে নিন</string>
+</resources>

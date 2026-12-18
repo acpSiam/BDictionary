@@ -1,0 +1,30 @@
+<resources>
+    <string name="search_action">খুঁজুন</string>
+    <string name="voice_search">কথা বলে খুঁজুন</string>
+    <string name="clear_search">লেখা মুছুন</string>
+    <string name="switch_light">লাইট মোড চালু করুন</string>
+    <string name="switch_dark">ডার্ক মোড চালু করুন</string>
+    <string name="word_today">আজকের শব্দ</string>
+    <string name="word_practice">শব্দের অনুশীলন</string>
+    <string name="reveal_meaning">অর্থ দেখুন</string>
+    <string name="open_entry">বিস্তারিত</string>
+    <string name="next_word">পরবর্তী</string>
+    <string name="pref_appearance">চেহারা ও ভাষা</string>
+    <string name="pref_search">অনুসন্ধান ও পড়া</string>
+    <string name="pref_learning">শেখা ও অনুশীলন</string>
+    <string name="pref_history">গোপনীয়তা</string>
+    <string name="pref_daily_hint">হোম স্ক্রিনে প্রতিদিন একটি শব্দ অনুশীলন করুন</string>
+    <string name="pref_suggestions">শব্দের পরামর্শ দেখান</string>
+    <string name="pref_size">সংজ্ঞার অক্ষরের আকার</string>
+    <string name="pref_speed">উচ্চারণের গতি</string>
+    <string name="pref_save">অনুসন্ধানের ইতিহাস রাখুন</string>
+    <string name="pref_save_hint">নতুন অনুসন্ধান এই ডিভাইসে সংরক্ষণ করুন</string>
+    <string name="pref_clear">অনুসন্ধানের ইতিহাস মুছুন</string>
+    <string name="pref_cleared">ইতিহাস মুছে ফেলা হয়েছে</string>
+    <string name="pref_quiz_time">প্রতি প্রশ্নের সময়</string>
+    <string name="pref_clear_confirm">আগের সব অনুসন্ধান মুছে ফেলবেন? প্রিয় শব্দগুলো থেকে যাবে।</string>
+    <string-array name="letters_labels"><item>১ অক্ষর লেখার পর</item><item>২ অক্ষর লেখার পর</item><item>৩ অক্ষর লেখার পর</item><item>বন্ধ</item></string-array>
+    <string-array name="size_labels"><item>স্বাভাবিক</item><item>বড়</item><item>আরও বড়</item></string-array>
+    <string-array name="speed_labels"><item>ধীর · ০.৭৫×</item><item>স্বাভাবিক · ১×</item><item>দ্রুত · ১.২৫×</item></string-array>
+    <string-array name="time_labels"><item>১০ সেকেন্ড</item><item>২০ সেকেন্ড</item><item>৩০ সেকেন্ড</item></string-array>
+</resources>

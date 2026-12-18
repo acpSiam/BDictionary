@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--    SetupActivity string resources-->
-    <string name="error_copying">কপি করতে সমস্যা হয়েছে</string>
-    <string name="dictionary_set_up_to_use">ডিকশেনারি ইউস করার জন্য প্রস্তুত</string>
+    <string name="error_copying">সেটআপ সম্পন্ন হয়নি। পর্যাপ্ত জায়গা আছে কি না দেখে আবার চেষ্টা করুন।</string>
     <string name="welcome">স্বাগতম</string>
-    <string name="welcome_greet_text"><strike>A</strike>/B Dictionary তে ইংরেজি ট্রান্সলেশনের জন্য একেবারে কমপ্লিট শব্দভান্ডার যোগ করা হয়েছে। আর সুন্দর মডার্ণ একটা ইউআই ও।</string>
+    <string name="welcome_greet_text">ইংরেজি বা বাংলায় খুঁজুন। সেটআপের পর দুই ভাষাতেই ইন্টারনেট ছাড়া খুঁজতে পারবেন।</string>
     <string name="start">শুরু করেন</string>
 
     <!--    TranslationFragment string resources-->
-    <string name="translate">অনুবাদ করেন</string>
+    <string name="translate">বাংলা বা ইংরেজি</string>
     <string name="word">শব্দ</string>
     <string name="bengali_meaning">বাংলা অর্থ</string>
     <string name="save">সেভ</string>
     <string name="speak">উচ্চারণ</string>
     <string name="copy">কপি</string>
-    <string name="initial_lottie_speech">আপনার জন্য শব্দ খুজতে ডিকশনারির দিকে তাকায় আছি</string>
-    <string name="wrong_word_lottie_speech">ইশশ, বানান ভুল করেছেন কোনো?</string>
-    <string name="wrong_spelling">বানান ভুল হয়েছে বোধহয়</string>
+    <string name="initial_lottie_speech">অনুবাদ দেখতে বাংলা বা ইংরেজিতে লিখুন।</string>
+    <string name="wrong_word_lottie_speech">বানান দেখে নিন অথবা ছোট কোনো বাক্যাংশ দিয়ে খুঁজুন।</string>
+    <string name="wrong_spelling">কোনো মিল পাওয়া যায়নি</string>
     <string name="more">আরও</string>
     <string name="additional">বাড়তি কিছু</string>
     <string name="added_to_favourites">প্রিয় শব্দতালিকায় যুক্ত হয়েছে</string>
@@ -38,7 +37,7 @@
     <string name="empty_history_message">আপনার ট্রান্সলেশন হিস্টোরিগুলা এখানে দেখা যাবে</string>
 
     <!--    HistoryFragment string resources-->
-    <string name="empty_favourites_id">আপনি এখনো কোনো প্রিয় শব্দ এড করেন নাই</string>চ
+    <string name="empty_favourites_id">আপনি এখনো কোনো প্রিয় শব্দ এড করেন নাই</string>
     <string name="clear_history">হিস্টোরি ক্লিয়ার করতে চান? শিউর?</string>
     <string name="clear">হ্যাঁ শিউর</string>
     <string name="no">না</string>
@@ -47,7 +46,6 @@
     <!--    <string name="prepositions">" (প্রিপজিশন)"</string>-->
     <!--    <string name="proverbs">" (প্রবাদ)"</string>-->
     <!--    <string name="idiom">" (বাগধারা)"</string>-->
-    <string name="dictionary_loaded">ডিকশেনারি লোড হয়েছে</string>
 
 
     <!--    Quiz Fragment-->
@@ -55,9 +53,8 @@
     <string name="focus_on"><u>কিসে ফোকাস করতে চান?</u></string>
     <string name="cancel">ক্যান্সেল</string> <!-- Dialog -->
     <string name="please_select_an_answer">একটা উত্তর সিলেক্ট করেন</string> <!-- Dialog -->
-    <string name="number_of_questions">"প্রশ্নসংখ্যা: "</string> <!-- Dialog -->
-    <string name="nothing_found">কিছু পাওয়া যায়নি</string> <!-- Dialog -->
-    <string name="question">প্রশ্ন</string>
+    <string name="number_of_questions">প্রশ্নসংখ্যা · %1$s</string> <!-- Dialog -->
+    <string name="question">প্রশ্ন %1$d</string>
     <string name="submit">সাবমিট</string>
     <string name="number_of_questions_10">প্রশ্নসংখ্যা: 10</string>
 
@@ -73,7 +70,6 @@
     <string name="nav_drawer_fun_learn">মজায় শিখা</string>
     <string name="nav_drawer_additional">বাড়তি কিছু</string>
     <string name="nav_drawer_home">হোম</string>
-    <string name="nav_drawer_grammar">ব্যাকরণ</string>
     <string name="nav_drawer_idioms">বাগধারা</string>
     <string name="nav_drawer_proverbs">প্রবাদ</string>
     <string name="nav_drawer_prepositions">প্রিপজিশন</string>
@@ -85,22 +81,14 @@
     <string name="nav_drawer_copyright">কপিরাইট</string>
     <string name="copyright_notice">কপিরাইট নোটিশ</string>
     <string name="okay">ঠিকাছে</string>
-    <string name="nav_drawer_about_me">আমার তথ্য</string>
     <string name="nav_drawer_about">এই সম্পর্কে</string>
     <!--    Side Nav Header-->
-    <string name="sign_in">সাইন ইন</string>
-    <string name="sign_up">সাইন আপ</string>
-    <string name="sign_out">সাইন আউট</string>
 
 
     <!--    Preference Screen-->
     <string name="color_preference_title">অ্যাপের রঙ</string>
-    <string name="color_preference_summary">পছন্দসই রঙঃ</string>
-    <string name="adaptive_app_icon_preference_title">নিজে নিজে চেঞ্জ হওয়া অ্যাপ আইকন</string>
-    <string name="adaptive_app_icon_preference_summary">অ্যপের আইকন্টা অ্যাপের থিম অনুযায়ী নিজে নিজে চেঞ্জ হবে</string>
     <string name="language_preference_title">ভাষা</string>
     <string name="preferred_color_selection">পছন্দের রঙ বাছাই করুন</string>
-    <string name="purple_message_string"><small>বিটিএস আর্মিদের জন্য :></small></string><!-- DIALOGUE COLOR CHOICE-->
 
 
 
@@ -126,12 +114,6 @@
     </string>
 
 
-    <string name="copyright_notice_grammar"><u>কপিরাইট নোটিশঃ</u>:\n\n
-        এই অ্যাপ এ ব্যবহৃত ইংরেজি ব্যাকরণ ডাটাবেসটি বিভিন্ন উৎস থেকে সংগ্রহ করা হয়েছে। কপিরাইট আইনের সাথে সামঞ্জস্যপূর্ণ হওয়ার জন্য সমস্ত বিধি নিশ্চিত করতে প্রচেষ্টা করেছি।\n\n
-        তবে, আমি নিশ্চিত না যে সমগ্র ডাটাবেসটি কপিরাইট সীমাবদ্ধতা হতে মুক্ত।\n\n
-        যদি আপনি মনে করেন যে ডাটাবেসের কোন অংশ আপনার অধিকারে লঙ্ঘন করছে অথবা আপনি আসল হকদার মালিক, তাহলে আমার সাথে যোগাযোগ করুন যেনো য়ামি সমস্যাটি দ্রুত সমাধান করতে পারি।\n\n
-        [BDictionary]
-    </string>
 
     <string name="disclaimer_app_dialog">
         ডিসক্লেইমার:\n\n
@@ -140,4 +122,11 @@
         ফলে উত্থিত কোনও ক্ষতি বা ক্ষতির জন্য আমরা দায়ী থাকব না। তৃতীয় পক্ষের বেশ কিছু বিষয়বস্তু রেফারেন্সের জন্য প্রদান করা হয়েছে, যার যথার্ততা সম্পূর্ণ নিশ্চিত করা সম্বব নয়। অ্যাপ ব্যবহার করে, আপনি এই শর্তাবলীতে সম্মতি প্রদান করছেন। অ্যাপটি ব্যবহার করার মাধ্যমে, আপনি এই শর্তাদি স্বীকার করছেন।\n\n
         দ্রষ্টব্য: এই ডিসক্লেইমার পরিবর্তনশীল।
     </string>
+    <string name="database_error">অভিধান খোলা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="preparing_search">অফলাইন অনুসন্ধান প্রস্তুত হচ্ছে…</string>
+    <string name="voice_unavailable">ভয়েস ইনপুট পাওয়া যাচ্ছে না।</string>
+    <string name="choose_category">অন্তত একটি বিভাগ বেছে নিন।</string>
+    <string name="open_english">ইংরেজি শব্দের বিস্তারিত দেখুন</string>
+    <string name="voice_language">কোন ভাষায় বলবেন?</string>
+    <string name="contact_unavailable">লিংকটি খোলার জন্য কোনো অ্যাপ পাওয়া যায়নি।</string>
 </resources>

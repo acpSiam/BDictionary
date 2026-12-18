@@ -79,10 +79,6 @@
                         android:title="@string/nav_drawer_copyright"
                         android:icon="@drawable/ic_round_copyright_24" />
 
-                    <item
-                        android:id="@+id/nav_drawer_about_id"
-                        android:title="@string/nav_drawer_about_me"
-                        android:icon="@drawable/ic_round_info_24" />
                 </group>
 
 

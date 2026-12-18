@@ -1,101 +1,53 @@
 package com.bmarpc.acpsiam.bdictionarydev.adapters;
 
-import android.content.Context;
-import android.database.Cursor;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bmarpc.acpsiam.bdictionarydev.R;
-import com.bmarpc.acpsiam.bdictionarydev.helpers.DBHelper;
-import com.google.android.material.textview.MaterialTextView;
+import com.bmarpc.acpsiam.bdictionarydev.databinding.RecyclerViewSimpleItemsBinding;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.DictionaryStore.SavedWord;
 
-public class RecyclerViewSimpleAdapter extends RecyclerView.Adapter<RecyclerViewSimpleAdapter.SimpleViewHolder> {
+import java.util.List;
+import java.util.function.Consumer;
 
-    Context context;
-    String recyclerViewType;
-    Cursor itemsCursor;
-    OnItemClickListener onItemClickListener;
-    public interface OnItemClickListener {
-        void onItemClick(int position);
+public class RecyclerViewSimpleAdapter extends RecyclerView.Adapter<RecyclerViewSimpleAdapter.Holder> {
+    private final List<SavedWord> items;
+    private final Consumer<SavedWord> open, delete;
+
+    public RecyclerViewSimpleAdapter(List<SavedWord> items, Consumer<SavedWord> open, Consumer<SavedWord> delete) {
+        this.items = items;
+        this.open = open;
+        this.delete = delete;
     }
 
-
-    public void setOnItemClickListener(OnItemClickListener clickListener){
-        onItemClickListener = clickListener;
+    @NonNull @Override public Holder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+        return new Holder(RecyclerViewSimpleItemsBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
     }
 
-
-
-
-    public RecyclerViewSimpleAdapter(Context context, String recyclerViewType, Cursor itemsCursor) {
-        this.context = context;
-        this.recyclerViewType = recyclerViewType;
-        this.itemsCursor = itemsCursor;
-    }
-
-    @NonNull
-    @Override
-    public RecyclerViewSimpleAdapter.SimpleViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.recycler_view_simple_items, parent, false);
-        return new SimpleViewHolder(view, recyclerViewType, onItemClickListener);
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull RecyclerViewSimpleAdapter.SimpleViewHolder holder, int position) {
-        if (itemsCursor.moveToPosition(position)){
-            holder.enWord.setText(itemsCursor.getString(1));
-            holder.bnWord.setText(itemsCursor.getString(2));
+    @Override public void onBindViewHolder(@NonNull Holder holder, int position) {
+        SavedWord item = items.get(position);
+        holder.ui.libraryEnWordId.setText(item.word);
+        holder.ui.libraryBnWordId.setText(item.meaning);
+        holder.ui.recyclerViewItemDeleteButton.setVisibility(delete == null ? View.GONE : View.VISIBLE);
+        holder.itemView.setOnClickListener(v -> open.accept(item));
+        if (delete != null) {
+            holder.ui.recyclerViewItemDeleteButton.setContentDescription(
+                    holder.itemView.getContext().getString(R.string.remove_saved, item.word));
+            holder.ui.recyclerViewItemDeleteButton.setOnClickListener(v -> delete.accept(item));
         }
-
-
     }
 
-    @Override
-    public int getItemCount() {
-        return itemsCursor.getCount();
-    }
+    @Override public int getItemCount() { return items.size(); }
 
-    public class SimpleViewHolder extends RecyclerView.ViewHolder {
-
-        MaterialTextView enWord, bnWord;
-        Button deleteButton;
-
-        public SimpleViewHolder(@NonNull View itemView, String recyclerViewType, OnItemClickListener onItemClickListener) {
-            super(itemView);
-
-
-            enWord = itemView.findViewById(R.id.library_en_word_id);
-            bnWord = itemView.findViewById(R.id.library_bn_word_id);
-            deleteButton = itemView.findViewById(R.id.recycler_view_item_delete_button);
-
-            if (recyclerViewType.equals("favourites")){
-                deleteButton.setVisibility(View.VISIBLE);
-            } else {
-                deleteButton.setVisibility(View.GONE);
-            }
-
-
-            deleteButton.setOnClickListener(view -> {
-                onItemClickListener.onItemClick(getAdapterPosition());
-                view.setEnabled(false);
-                getUpdatedCursor(enWord.getText().toString());
-            });
-
+    static class Holder extends RecyclerView.ViewHolder {
+        final RecyclerViewSimpleItemsBinding ui;
+        Holder(RecyclerViewSimpleItemsBinding ui) {
+            super(ui.getRoot());
+            this.ui = ui;
         }
-
     }
-    private void getUpdatedCursor(String word) {
-        // Implement the logic to get an updated cursor after deleting the item
-        // For example, you can use your existing DBHelper class:
-        DBHelper dbHelper = new DBHelper(context);
-        dbHelper.deleteFromFav(word);
-        itemsCursor = dbHelper.fetchFavouritesDatabase(); // Update the cursor after deleting the item
-
-    }
-
 }

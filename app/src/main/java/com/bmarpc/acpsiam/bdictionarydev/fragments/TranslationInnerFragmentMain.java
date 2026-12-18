@@ -1,9 +1,8 @@
 package com.bmarpc.acpsiam.bdictionarydev.fragments;
 
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import com.bmarpc.acpsiam.bdictionarydev.helpers.ReadingSettings;
 import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -40,18 +39,22 @@ public class TranslationInnerFragmentMain extends Fragment {
         sentsContainerLayout = v.findViewById(R.id.sents_layout_container_id);
 
 
-        getTranslations();
+        int size = new ReadingSettings(requireContext()).textSize();
+        englishSyns.setTextSize(size);
+        banglaSyns.setTextSize(size);
+        ants.setTextSize(size);
+        getTranslations(size);
 
         return v;
     }
 
 
-    private void getTranslations() {
-        SharedPreferences sharedPreferences = requireActivity().getSharedPreferences(getString(R.string.SHARED_PREFERENCES_APP_PROCESS), Context.MODE_PRIVATE);
-        EN_SYNS = sharedPreferences.getString(getString(R.string.EN_SYNS_STR), "");
-        BN_SYNS = sharedPreferences.getString(getString(R.string.BN_SYNS_STR), "");
-        ANTS = sharedPreferences.getString(getString(R.string.ANTONYMS_STR), "");
-        SENTS = sharedPreferences.getString(getString(R.string.SENTS_STR), "");
+    private void getTranslations(int size) {
+        EN_SYNS = requireArguments().getString("synonyms", "");
+        BN_SYNS = requireArguments().getString("banglaSynonyms", "");
+        ANTS = requireArguments().getString("antonyms", "");
+        SENTS = requireArguments().getString("example", "");
+
 
 
         englishSyns.setText(EN_SYNS);
@@ -59,17 +62,16 @@ public class TranslationInnerFragmentMain extends Fragment {
         ants.setText(ANTS);
 
 
-        if (SENTS != null) {
+        if (!SENTS.isEmpty()) {
             String[] sentsFormatted = SENTS.trim().split("\\.,");
 
-            int x = 0;
-            do {
+            for (int x = 0; x < sentsFormatted.length; x++) {
                 View child = getLayoutInflater().inflate(R.layout.extra_sentences_layout, sentencesLayout, false);
                 sentencesLayout.addView(child);
                 MaterialTextView sentences = child.findViewById(R.id.sentences_id_inflate);
+                sentences.setTextSize(size);
                 sentences.setText(Html.fromHtml(sentsFormatted[x].trim(), Html.FROM_HTML_MODE_COMPACT));
-                x++;
-            } while (x < sentsFormatted.length);
+            }
         }
 
         validateFields();
@@ -87,7 +89,7 @@ public class TranslationInnerFragmentMain extends Fragment {
         if (banglaSyns.getText().toString().trim().equals("")) {
             bnSynsLayout.setVisibility(View.GONE);
         } else {
-            enSynsLAyout.setVisibility(View.VISIBLE);
+            bnSynsLayout.setVisibility(View.VISIBLE);
         }
 
 

@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
     android:fillViewport="true"
-    android:fitsSystemWindows="true"
     android:scrollbars="none"
     tools:context=".fragments.TranslationFragment">
 
@@ -22,68 +21,98 @@
             android:layout_marginBottom="-45dp"
             android:animateLayoutChanges="true"
             android:background="?attr/colorSecondaryContainer"
-            android:fitsSystemWindows="true"
             android:paddingBottom="45dp">
 
 
-            <RelativeLayout
-                android:id="@+id/search_text_layout_id_custom"
+            <LinearLayout
+                android:id="@+id/search_text_layout_id"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="30dp"
-                android:layout_marginEnd="30dp"
-                android:layout_marginBottom="24dp">
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="20dp"
+                android:minHeight="56dp"
+                android:gravity="center_vertical"
+                android:addStatesFromChildren="true"
+                android:background="@drawable/search_surface"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/search_text_layout_id"
-                    android:layout_width="match_parent"
-                    android:layout_height="65dp"
-                    android:hint="@string/translate"
-                    app:boxBackgroundColor="?android:colorBackground"
-                    app:boxCornerRadiusBottomEnd="100dp"
-                    app:boxCornerRadiusBottomStart="100dp"
-                    app:boxCornerRadiusTopEnd="100dp"
-                    app:boxCornerRadiusTopStart="100dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp"
-                    app:endIconDrawable="@drawable/ic_round_cancel_24"
-                    app:endIconMode="clear_text"
-                    app:hintEnabled="false"
-                    app:startIconDrawable="@drawable/ic_round_search_24">
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/run_search"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/search_action"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/ic_round_search_24"
+                    app:tint="?attr/colorOnSurfaceVariant" />
 
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/search_text_id"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:completionThreshold="3"
-                        android:dropDownHeight="400dp"
-                        android:focusable="true"
-                        android:focusableInTouchMode="true"
-                        android:hint="@string/translate"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        tools:ignore="TextContrastCheck" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/voice_input_button"
-                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                    android:layout_width="wrap_content"
+                <com.bmarpc.acpsiam.bdictionarydev.views.WordSearchView
+                    android:id="@+id/search_text_id"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:icon="@drawable/round_keyboard_voice_24" />
-            </RelativeLayout>
+                    android:layout_weight="1"
+                    android:minHeight="56dp"
+                    android:background="@null"
+                    android:gravity="center_vertical"
+                    android:padding="0dp"
+                    android:completionThreshold="1"
+                    android:dropDownAnchor="@id/search_text_layout_id"
+                    android:dropDownVerticalOffset="6dp"
+                    android:dropDownHeight="wrap_content"
+                    android:hint="@string/translate"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="16sp"
+                    android:inputType="textNoSuggestions"
+                    android:imeOptions="actionSearch"
+                    android:singleLine="true"
+                    android:maxLines="1" />
 
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/voice_input_button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/voice_search"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/round_keyboard_voice_24"
+                    app:tint="?attr/colorPrimary" />
+
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/clear_search"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/clear_search"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_clear_search"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/search_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center"
+                android:text="@string/wrong_spelling"
+                android:textColor="?attr/colorOnSecondaryContainer"
+                android:accessibilityLiveRegion="polite"
+                android:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/hidden_translation_layout_id"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/main_word"
@@ -99,6 +128,9 @@
 
                 <TextView
                     android:id="@+id/translated_word"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:drawablePadding="8dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -124,9 +156,14 @@
                         android:id="@+id/fragment_translate_save_button"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_margin="12dp"
-                        android:layout_weight=".8"
-                        android:autoSizeTextType="uniform"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
+                        android:layout_weight="1"
+                        app:autoSizeTextType="uniform"
                         android:gravity="center"
                         android:text="@string/save"
                         app:icon="@drawable/ic_round_favorite_border_24"
@@ -137,9 +174,14 @@
                         android:id="@+id/fragment_translate_speak_button"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_margin="12dp"
-                        android:layout_weight="1.4"
-                        android:autoSizeTextType="uniform"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
+                        android:layout_weight="1"
+                        app:autoSizeTextType="uniform"
                         android:gravity="center"
                         android:text="@string/speak"
                         app:icon="@drawable/ic_round_volume_up_speaker_24"
@@ -149,9 +191,14 @@
                         android:id="@+id/fragment_translate_copy_button"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_margin="12dp"
-                        android:layout_weight=".8"
-                        android:autoSizeTextType="uniform"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="6dp"
+                        android:layout_weight="1"
+                        app:autoSizeTextType="uniform"
                         android:gravity="center"
                         android:text="@string/copy"
                         app:icon="@drawable/ic_round_content_copy_24"
@@ -174,6 +221,29 @@
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
             app:cardCornerRadius="45dp">
+
+            <LinearLayout
+                android:id="@+id/english_results"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:paddingTop="28dp"
+                android:paddingBottom="72dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/open_english"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface" />
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/english_links"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/viewpager_hidden_layout"
@@ -202,31 +272,39 @@
 
             <LinearLayout
                 android:id="@+id/lottie_layout_id"
+                android:paddingBottom="64dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
                 <com.airbnb.lottie.LottieAnimationView
                     android:layout_width="match_parent"
-                    android:layout_height="300dp"
+                    android:id="@+id/study_art"
+                    android:importantForAccessibility="no"
+                    android:layout_marginTop="18dp"
+                    android:layout_height="172dp"
                     android:layout_gravity="center_vertical|center_horizontal"
                     app:lottie_autoPlay="true"
                     app:lottie_loop="true"
-                    app:lottie_rawRes="@raw/boy_studying_2" />
+                    app:lottie_rawRes="@raw/little_reader" />
 
 
                 <TextView
                     android:id="@+id/fragment_library_animation_text"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:fontFamily="@font/baloo_bhaijaan"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans"
                     android:gravity="center"
-                    android:padding="24dp"
+                    android:paddingStart="22dp"
+                    android:paddingEnd="22dp"
+                    android:paddingBottom="16dp"
+                    android:textSize="14sp"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:text="@string/initial_lottie_speech"
                     android:textAppearance="@style/TextAppearance.Material3.TitleLarge" />
 
+                <include android:id="@+id/daily_card" layout="@layout/card_daily_word" />
             </LinearLayout>
-
 
         </com.google.android.material.card.MaterialCardView>
 

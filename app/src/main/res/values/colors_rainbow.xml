@@ -27,10 +27,6 @@
     <color name="violet_md_theme_light_inverseOnSurface">#F8EEF2</color>
     <color name="violet_md_theme_light_inverseSurface">#342F32</color>
     <color name="violet_md_theme_light_inversePrimary">#FFA9FB</color>
-    <color name="violet_md_theme_light_shadow">#000000</color>
-    <color name="violet_md_theme_light_surfaceTint">#96339B</color>
-    <color name="violet_md_theme_light_outlineVariant">#D1C3CC</color>
-    <color name="violet_md_theme_light_scrim">#000000</color>
     <color name="violet_md_theme_dark_primary">#FFA9FB</color>
     <color name="violet_md_theme_dark_onPrimary">#590060</color>
     <color name="violet_md_theme_dark_primaryContainer">#7A1481</color>
@@ -57,10 +53,6 @@
     <color name="violet_md_theme_dark_inverseOnSurface">#1E1A1D</color>
     <color name="violet_md_theme_dark_inverseSurface">#E9E0E4</color>
     <color name="violet_md_theme_dark_inversePrimary">#96339B</color>
-    <color name="violet_md_theme_dark_shadow">#000000</color>
-    <color name="violet_md_theme_dark_surfaceTint">#FFA9FB</color>
-    <color name="violet_md_theme_dark_outlineVariant">#4D444B</color>
-    <color name="violet_md_theme_dark_scrim">#000000</color>
 
 
     <!--    INDIGO THEME-->
@@ -91,10 +83,6 @@
     <color name="indigo_md_theme_light_inverseOnSurface">#F6EFF4</color>
     <color name="indigo_md_theme_light_inverseSurface">#322F33</color>
     <color name="indigo_md_theme_light_inversePrimary">#DDB7FF</color>
-    <color name="indigo_md_theme_light_shadow">#000000</color>
-    <color name="indigo_md_theme_light_surfaceTint">#7B41B3</color>
-    <color name="indigo_md_theme_light_outlineVariant">#CDC4CE</color>
-    <color name="indigo_md_theme_light_scrim">#000000</color>
     <color name="indigo_md_theme_dark_primary">#DDB7FF</color>
     <color name="indigo_md_theme_dark_onPrimary">#4A0080</color>
     <color name="indigo_md_theme_dark_primaryContainer">#622599</color>
@@ -121,10 +109,6 @@
     <color name="indigo_md_theme_dark_inverseOnSurface">#1D1B1E</color>
     <color name="indigo_md_theme_dark_inverseSurface">#E7E1E5</color>
     <color name="indigo_md_theme_dark_inversePrimary">#7B41B3</color>
-    <color name="indigo_md_theme_dark_shadow">#000000</color>
-    <color name="indigo_md_theme_dark_surfaceTint">#DDB7FF</color>
-    <color name="indigo_md_theme_dark_outlineVariant">#4A454E</color>
-    <color name="indigo_md_theme_dark_scrim">#000000</color>
 
 
     <!--    BLUE THEME-->
@@ -212,10 +196,6 @@
     <color name="mint_green_md_theme_light_inverseOnSurface">#F0F1EB</color>
     <color name="mint_green_md_theme_light_inverseSurface">#2F312D</color>
     <color name="mint_green_md_theme_light_inversePrimary">#7ADC7D</color>
-    <color name="mint_green_md_theme_light_shadow">#000000</color>
-    <color name="mint_green_md_theme_light_surfaceTint">#006E21</color>
-    <color name="mint_green_md_theme_light_outlineVariant">#C2C9BD</color>
-    <color name="mint_green_md_theme_light_scrim">#000000</color>
     <color name="mint_green_md_theme_dark_primary">#7ADC7D</color>
     <color name="mint_green_md_theme_dark_onPrimary">#00390D</color>
     <color name="mint_green_md_theme_dark_primaryContainer">#005316</color>
@@ -242,10 +222,6 @@
     <color name="mint_green_md_theme_dark_inverseOnSurface">#1A1C19</color>
     <color name="mint_green_md_theme_dark_inverseSurface">#E2E3DD</color>
     <color name="mint_green_md_theme_dark_inversePrimary">#006E21</color>
-    <color name="mint_green_md_theme_dark_shadow">#000000</color>
-    <color name="mint_green_md_theme_dark_surfaceTint">#7ADC7D</color>
-    <color name="mint_green_md_theme_dark_outlineVariant">#424940</color>
-    <color name="mint_green_md_theme_dark_scrim">#000000</color>
 
 
     <!--GOLDEN YELLOW THEME-->
@@ -276,10 +252,6 @@
     <color name="golden_yellow_md_theme_light_inverseOnSurface">#F6F0E7</color>
     <color name="golden_yellow_md_theme_light_inverseSurface">#33302A</color>
     <color name="golden_yellow_md_theme_light_inversePrimary">#E9C400</color>
-    <color name="golden_yellow_md_theme_light_shadow">#000000</color>
-    <color name="golden_yellow_md_theme_light_surfaceTint">#705D00</color>
-    <color name="golden_yellow_md_theme_light_outlineVariant">#CDC6B4</color>
-    <color name="golden_yellow_md_theme_light_scrim">#000000</color>
     <color name="golden_yellow_md_theme_dark_primary">#E9C400</color>
     <color name="golden_yellow_md_theme_dark_onPrimary">#3A3000</color>
     <color name="golden_yellow_md_theme_dark_primaryContainer">#544600</color>
@@ -306,10 +278,6 @@
     <color name="golden_yellow_md_theme_dark_inverseOnSurface">#1D1B16</color>
     <color name="golden_yellow_md_theme_dark_inverseSurface">#E8E2D9</color>
     <color name="golden_yellow_md_theme_dark_inversePrimary">#705D00</color>
-    <color name="golden_yellow_md_theme_dark_shadow">#000000</color>
-    <color name="golden_yellow_md_theme_dark_surfaceTint">#E9C400</color>
-    <color name="golden_yellow_md_theme_dark_outlineVariant">#4B4739</color>
-    <color name="golden_yellow_md_theme_dark_scrim">#000000</color>
 
 
     <!--    ORANGE THEME-->
@@ -340,10 +308,6 @@
     <color name="orange_md_theme_light_inverseOnSurface">#F9EFE7</color>
     <color name="orange_md_theme_light_inverseSurface">#352F2A</color>
     <color name="orange_md_theme_light_inversePrimary">#FFB95C</color>
-    <color name="orange_md_theme_light_shadow">#000000</color>
-    <color name="orange_md_theme_light_surfaceTint">#855400</color>
-    <color name="orange_md_theme_light_outlineVariant">#D4C4B5</color>
-    <color name="orange_md_theme_light_scrim">#000000</color>
     <color name="orange_md_theme_dark_primary">#FFB95C</color>
     <color name="orange_md_theme_dark_onPrimary">#462A00</color>
     <color name="orange_md_theme_dark_primaryContainer">#653E00</color>
@@ -370,10 +334,6 @@
     <color name="orange_md_theme_dark_inverseOnSurface">#1F1B16</color>
     <color name="orange_md_theme_dark_inverseSurface">#EBE1D9</color>
     <color name="orange_md_theme_dark_inversePrimary">#855400</color>
-    <color name="orange_md_theme_dark_shadow">#000000</color>
-    <color name="orange_md_theme_dark_surfaceTint">#FFB95C</color>
-    <color name="orange_md_theme_dark_outlineVariant">#504539</color>
-    <color name="orange_md_theme_dark_scrim">#000000</color>
 
 
     <!--    RED THEME-->
@@ -404,10 +364,6 @@
     <color name="red_md_theme_light_inverseOnSurface">#FBEEEC</color>
     <color name="red_md_theme_light_inverseSurface">#362F2E</color>
     <color name="red_md_theme_light_inversePrimary">#FFB4A8</color>
-    <color name="red_md_theme_light_shadow">#000000</color>
-    <color name="red_md_theme_light_surfaceTint">#C00100</color>
-    <color name="red_md_theme_light_outlineVariant">#D8C2BE</color>
-    <color name="red_md_theme_light_scrim">#000000</color>
     <color name="red_md_theme_dark_primary">#FFB4A8</color>
     <color name="red_md_theme_dark_onPrimary">#690100</color>
     <color name="red_md_theme_dark_primaryContainer">#930100</color>
@@ -434,10 +390,6 @@
     <color name="red_md_theme_dark_inverseOnSurface">#201A19</color>
     <color name="red_md_theme_dark_inverseSurface">#EDE0DD</color>
     <color name="red_md_theme_dark_inversePrimary">#C00100</color>
-    <color name="red_md_theme_dark_shadow">#000000</color>
-    <color name="red_md_theme_dark_surfaceTint">#FFB4A8</color>
-    <color name="red_md_theme_dark_outlineVariant">#534341</color>
-    <color name="red_md_theme_dark_scrim">#000000</color>
 
 
 </resources>

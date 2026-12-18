@@ -39,7 +39,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/baloo_bhaijaan"
-            android:text="Random Colors"/>
+            android:text="@string/palette_random_colors"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -77,7 +77,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Cyan"
+                        android:text="@string/palette_cyan"
                         android:textColor="@color/cyan_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -97,8 +97,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="BTS"
-                    android:textSize="9sp"
+                    android:text="@string/tag_purple"
+                    android:textSize="11sp"
                     android:textColor="@color/purple_seed"
                     android:rotation="-45"
                     android:padding="4dp"
@@ -125,7 +125,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Purple"
+                        android:text="@string/palette_purple"
                         android:textColor="@color/purple_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -162,7 +162,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Lime"
+                        android:text="@string/palette_lime"
                         android:textColor="@color/lime_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -200,7 +200,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Coral"
+                        android:text="@string/palette_coral"
                         android:textColor="@color/coral_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -222,7 +222,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/baloo_bhaijaan"
-            android:text="Rainbow Colors"
+            android:text="@string/palette_rainbow_colors"
             android:layout_marginTop="18dp"/>
 
         <LinearLayout
@@ -263,7 +263,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Violet"
+                        android:text="@string/palette_violet"
                         android:textColor="@color/violet_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -301,7 +301,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Indigo"
+                        android:text="@string/palette_indigo"
                         android:textColor="@color/indigo_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -322,8 +322,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="💙"
-                    android:textSize="9sp"
+                    android:text="@string/tag_blue"
+                    android:textSize="11sp"
                     android:rotation="-45"
                     android:padding="4dp"/>
 
@@ -348,7 +348,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Blue"
+                        android:text="@string/palette_blue"
                         android:textColor="@color/blue_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -384,7 +384,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Green"
+                        android:text="@string/palette_green"
                         android:textColor="@color/mint_green_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -439,7 +439,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Yellow"
+                        android:text="@string/palette_yellow"
                         android:textColor="@color/golden_yellow_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -477,7 +477,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Orange"
+                        android:text="@string/palette_orange"
                         android:textColor="@color/orange_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 
@@ -514,7 +514,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/baloo_bhaijaan"
                         android:gravity="center"
-                        android:text="Red"
+                        android:text="@string/palette_red"
                         android:textColor="@color/red_md_theme_light_onSecondaryContainer"/>
                 </LinearLayout>
 

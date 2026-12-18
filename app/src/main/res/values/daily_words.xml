@@ -1,0 +1,53 @@
+<resources>
+    <!-- These terms are checked against the bundled database by DictionaryTest. -->
+    <string-array name="daily_prompts" translatable="false">
+        <item>Horizon|The last boat disappeared beyond the horizon.</item>
+        <item>Patience|Growing roses takes patience.</item>
+        <item>Echo|We heard the echo of our footsteps in the tunnel.</item>
+        <item>Gratitude|I wrote her a letter to express my gratitude.</item>
+        <item>Twilight|At twilight, the lamps along the river came on.</item>
+        <item>Curiosity|His curiosity led him to open the old map.</item>
+        <item>Feather|A tiny feather floated past my window.</item>
+        <item>Rhythm|She tapped the rhythm on the desk.</item>
+        <item>Lantern|He carried a lantern down the narrow path.</item>
+        <item>Ephemeral|The rainbow was beautiful but ephemeral.</item>
+        <item>Harvest|Heavy rain delayed the rice harvest.</item>
+        <item>Glimpse|I caught a glimpse of the sea between the trees.</item>
+        <item>Silence|A single bird broke the morning silence.</item>
+        <item>Courage|It took courage to speak in front of everyone.</item>
+        <item>Meadow|Two horses grazed in the meadow.</item>
+        <item>Melody|I remember the melody but forget the words.</item>
+        <item>Reflection|She saw her reflection in the still water.</item>
+        <item>Firefly|A firefly lit up the garden for a second.</item>
+        <item>Ambition|Her ambition is to design bridges.</item>
+        <item>Fragrance|The fragrance of fresh tea filled the room.</item>
+        <item>Summit|We reached the summit just before noon.</item>
+        <item>Kindness|A small act of kindness made my day.</item>
+        <item>Thunder|Thunder shook the windows after the flash.</item>
+        <item>Explore|We stopped to explore the old town.</item>
+        <item>Warmth|The kitten curled up in the warmth of the sun.</item>
+        <item>Dawn|The market opens at dawn.</item>
+        <item>Imagination|In her imagination, the box became a castle.</item>
+        <item>Ripple|A falling leaf made a ripple in the pond.</item>
+        <item>Journey|Our train journey began in Dhaka.</item>
+        <item>Wisdom|Grandfather shared his wisdom through stories.</item>
+        <item>Gentle|A gentle wind moved the curtains.</item>
+        <item>Island|A ferry takes us to the island.</item>
+        <item>Memory|The scent brought back a childhood memory.</item>
+        <item>Pebble|He found a smooth pebble beside the river.</item>
+        <item>Ancient|The city grew around an ancient fort.</item>
+        <item>Freedom|A bicycle gave her the freedom to travel.</item>
+        <item>Moonlight|The path shone in the moonlight.</item>
+        <item>Inspiration|The painter found inspiration in everyday life.</item>
+        <item>Shelter|We found shelter from the storm under a roof.</item>
+        <item>Rustle|I heard the rustle of dry leaves behind me.</item>
+        <item>Tranquil|The lake was tranquil before the boats arrived.</item>
+        <item>Mystery|The origin of the letter remains a mystery.</item>
+        <item>Delight|The children laughed with delight.</item>
+        <item>Distance|We could see the hills in the distance.</item>
+        <item>Serenity|I love the serenity of this quiet garden.</item>
+        <item>Spark|A spark flew out of the fire.</item>
+        <item>Endless|The road seemed endless in the fog.</item>
+        <item>Dew|Drops of dew covered the grass.</item>
+    </string-array>
+</resources>

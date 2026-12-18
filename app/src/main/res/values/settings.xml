@@ -1,0 +1,36 @@
+<resources>
+    <string name="search_action">Search</string>
+    <string name="voice_search">Search by voice</string>
+    <string name="clear_search">Clear search</string>
+    <string name="switch_light">Switch to light mode</string>
+    <string name="switch_dark">Switch to dark mode</string>
+    <string name="word_today">Word of the day</string>
+    <string name="word_practice">Vocabulary practice</string>
+    <string name="reveal_meaning">Show meaning</string>
+    <string name="open_entry">Full entry</string>
+    <string name="next_word">Next</string>
+    <string name="pref_appearance">Appearance</string>
+    <string name="pref_search">Search and reading</string>
+    <string name="pref_learning">Learning</string>
+    <string name="pref_history">Privacy</string>
+    <string name="pref_daily_hint">Practice a word on the home screen</string>
+    <string name="pref_suggestions">Show suggestions</string>
+    <string name="pref_size">Definition text size</string>
+    <string name="pref_speed">Pronunciation speed</string>
+    <string name="pref_save">Save search history</string>
+    <string name="pref_save_hint">Keep new lookups on this device</string>
+    <string name="pref_clear">Clear search history</string>
+    <string name="pref_cleared">History cleared</string>
+    <string name="pref_quiz_time">Time per question</string>
+    <string name="pref_clear_confirm">Remove all past searches? Your favourites will stay.</string>
+    <string-array name="letters_labels"><item>After 1 letter</item><item>After 2 letters</item><item>After 3 letters</item><item>Off</item></string-array>
+    <string-array name="size_labels"><item>Standard</item><item>Large</item><item>Extra large</item></string-array>
+    <string-array name="speed_labels"><item>Slow · 0.75×</item><item>Normal · 1×</item><item>Fast · 1.25×</item></string-array>
+    <string-array name="time_labels"><item>10 seconds</item><item>20 seconds</item><item>30 seconds</item></string-array>
+    <string-array name="letters_values" translatable="false"><item>1</item><item>2</item><item>3</item><item>0</item></string-array>
+    <string-array name="size_values" translatable="false"><item>16</item><item>19</item><item>22</item></string-array>
+    <string-array name="speed_values" translatable="false"><item>0.75</item><item>1.0</item><item>1.25</item></string-array>
+    <string-array name="time_values" translatable="false"><item>10</item><item>20</item><item>30</item></string-array>
+    <string-array name="locale_values" translatable="false"><item>en</item><item>bn</item></string-array>
+    <string-array name="locale_labels" translatable="false"><item>English</item><item>বাংলা</item></string-array>
+</resources>

@@ -5,8 +5,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.util.Log;
-import android.widget.Toast;
 
 import com.bmarpc.acpsiam.bdictionarydev.R;
 
@@ -39,8 +37,6 @@ public class LanguageHelper {
                 context.getResources().getString(R.string.SHARED_PREFERENCES_APP_PROCESS),
                 Context.MODE_PRIVATE
         );
-        Toast.makeText(context, sharedPreferences.getString(context.getString(R.string.CURRENT_LOCALE), "en"), Toast.LENGTH_SHORT).show();
-        Log.d("lan", sharedPreferences.getString(context.getString(R.string.CURRENT_LOCALE), "en"));
         return sharedPreferences.getString(context.getString(R.string.CURRENT_LOCALE), "en");
     }
 }

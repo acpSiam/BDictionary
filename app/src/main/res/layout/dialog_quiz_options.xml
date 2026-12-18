@@ -79,7 +79,7 @@
                     <com.google.android.material.chip.Chip
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Words"
+                        android:text="@string/quiz_words"
                         android:id="@+id/quiz_start_words_chip_id"
                         app:checkedIcon="@drawable/ic_round_check_24"
                         style="@style/Widget.Material3.Chip.Filter"
@@ -89,7 +89,7 @@
                     <com.google.android.material.chip.Chip
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Idioms"
+                        android:text="@string/nav_drawer_idioms"
                         android:id="@+id/quiz_start_idioms_chip_id"
                         app:checkedIcon="@drawable/ic_round_check_24"
                         style="@style/Widget.Material3.Chip.Filter"
@@ -98,7 +98,7 @@
                     <com.google.android.material.chip.Chip
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Proverbs"
+                        android:text="@string/nav_drawer_proverbs"
                         android:id="@+id/quiz_start_proverbs_chip_id"
                         app:checkedIcon="@drawable/ic_round_check_24"
                         style="@style/Widget.Material3.Chip.Filter"
@@ -108,7 +108,7 @@
                     <com.google.android.material.chip.Chip
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Prepositions"
+                        android:text="@string/nav_drawer_prepositions"
                         android:id="@+id/quiz_start_prepositions_chip_id"
                         app:checkedIcon="@drawable/ic_round_check_24"
                         style="@style/Widget.Material3.Chip.Filter"
