@@ -50,7 +50,7 @@
                     app:srcCompat="@drawable/ic_round_search_24"
                     app:tint="?attr/colorOnSurfaceVariant" />
 
-                <com.bmarpc.acpsiam.bdictionarydev.views.WordSearchView
+                <top.acpsiam.bdictionary.views.WordSearchView
                     android:id="@+id/search_text_id"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

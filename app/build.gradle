@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.bmarpc.acpsiam.bdictionarydev'
+    namespace 'top.acpsiam.bdictionary'
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.bmarpc.acpsiam.bdictionarydev"
+        applicationId "top.acpsiam.bdictionary"
         minSdk 24
         targetSdk 36
-        versionCode 8
-        versionName "2.5.0"
+        versionCode 9
+        versionName "2.6.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -26,9 +26,12 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ".preview"
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro', 'proguard-debug.pro'
         }
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

@@ -1,50 +1,86 @@
-# <img align="left" loading="lazy" src="screenshots/bdictionary_logo.png" height="50"/> BDictionary
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="94" alt="BDictionary book icon">
+</p>
 
+<h1 align="center">BDictionary</h1>
 
-<a href='https://raw.githubusercontent.com/acpSiam/BDictionary/master/app/release/BDictionary%20%5BV2%20-%202.0%20-%20BARIRA%5D.apk'><img alt='Download BDictionary' src='screenshots/Download%20Button%20Github.png' height='80'/></a>
-## Overview
+<p align="center">
+  <strong>English ↔ বাংলা</strong><br>
+  An offline dictionary for Android, with both languages in one search box.<br>
+  ইংরেজি থেকে বাংলা, বাংলা থেকে ইংরেজি। ইন্টারনেট ছাড়াই।
+</p>
 
-Welcome to BDictionary! BDictionary is designed to help users with Bengali to English translations, English grammar learning, idioms, proverbs, prepositions, and even a fun quiz feature. Whether you are a language enthusiast, a student, or someone looking to improve their language skills, this app has got you covered!  **_With of course an awesome UI_**
+<p align="center">
+  <img alt="Android 7.0 and up" src="https://img.shields.io/badge/Android-7.0%2B-087f70?style=flat-square">
+  <img alt="Java 17" src="https://img.shields.io/badge/Java-17-17334d?style=flat-square">
+  <img alt="Offline lookup" src="https://img.shields.io/badge/Lookup-offline-ffcc66?style=flat-square">
+</p>
 
-## Features
+<p align="center">
+  <a href="#try-it">Try it</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="https://github.com/acpSiam/BDictionary/issues">Report an issue</a>
+</p>
 
-- **Bengali to English Translation:** Easily translate Bengali words or phrases to English, providing you with accurate and helpful translations.
+## Try it
 
-- **Synonyms and Antonyms:** Expand your vocabulary with synonyms and antonyms for various words.
-- **Definition and Word Type:** Expand your knowledge knowing the definition, word origin and the word type.
+Reading *“The last boat disappeared beyond the horizon”* on your phone? Select **horizon** in a compatible app and choose **BDictionary**. Quick Lookup shows **দিগন্ত** in a small window. Close it and carry on reading.
 
-- **Idioms and Proverbs:** Discover a collection of popular idioms and proverbs in English, along with their meanings and usage.
+| Search | What you can do next |
+| --- | --- |
+| **horizon** → দিগন্ত | Read the definition and explore related words. |
+| **স্বাধীনতা** → freedom, independence, liberty | Tap an English result to compare meanings. |
+| **A word you saved yesterday** | Tap it in Favourites or History to open the entry again. |
 
-- **Prepositions Guide:** Learn how to use prepositions correctly in various contexts, enhancing your understanding of English language nuances with their proper meaning.
+The app includes **163,220 English entries** and **134,508 indexed Bangla terms**. It looks up words and phrases. For a full sentence, select the word you want to understand.
 
-- **Quiz Time:** Test your knowledge with the interactive quiz feature. It's a fun way to reinforce what you've learned!
+## More ways to learn
 
-## Screenshots
-|<img src="screenshots/home2.png" alt="BDictionary App Screenshot 1" width="100">|<img src="screenshots/searched.png" alt="BDictionary App Screenshot 2" width="100">|<img src="screenshots/quiz.png" alt="BDictionary App Quiz" width="100">
--|-|-
+- **Word of the day** — Read an example, guess the meaning and reveal the answer.
+- **Practice** — Take a short quiz or browse idioms, proverbs and prepositions.
+- **Personalise your reading** — Switch between English and বাংলা menus, adjust definition size and choose a light or dark theme.
+- **Listen and search** — Hear a word with an installed offline voice or use Android voice input.
 
-|<img src="screenshots/idioms1.png" alt="BDictionary App Features 1" width="120">|<img src="screenshots/idioms2.png" alt="BDictionary App Features 2" width="120">|
--|-
-## How to Contribute
+## Privacy
 
-Contributions to the Dictionary App are always welcome! If you have an idea for a new feature, want to report a bug, or want to contribute code, feel free to submit a pull request. For major changes, it's best to open an issue first to discuss the proposed updates.
+The dictionaries ship with the app. Setup prepares them locally, and search uses indexed SQLite queries. BDictionary has no account system, advertising, analytics or developer-operated backend. It requests no Android internet permission.
 
-## Installation
-**For general purpose:**
-1. [Download](https://github.com/acpSiam/BDictionary/raw/master/app/release/BDictionary%20%5BV1%20-%201.0%20-%20AVA%5D.apk) and install as like an usual app. The app is not yet available in the app stores. So github is currently the only source of getting the app.
-**For Devs**
-To get started with the Dictionary App, follow these steps:
+Favourites and optional search history stay on your device. You can turn off history or clear it in Settings.
 
-1. Clone this repository to your local machine using `git clone <repository-url>`.
-2. Open the project in Android Studio.
-3. Build the app and run it on an Android emulator or physical device.
+Voice search asks Android to prefer offline recognition. Your speech provider may process audio online. Google Play handles updates for Play installs. The in-app privacy policy explains these services and local storage.
 
-## Feedback and Support
+## Build from source
 
-If you encounter any issues while using the app or have any suggestions for improvement, please feel free to open an issue on this GitHub repository. We value your feedback and will do our best to address your concerns.
+Use Android Studio with Android SDK Platform 36 and a Gradle JDK of 17 or 21. The app runs on Android 7.0 (API 24) and later.
 
-## License
+```bash
+git clone https://github.com/acpSiam/BDictionary.git
+cd BDictionary
+./gradlew :app:assembleDebug
+```
 
-The Dictionary App is open-source project available for anyone.
+On Windows, use `gradlew.bat`. Alternatively, open the project root in Android Studio, sync Gradle and run the **app** configuration. The first build downloads dependencies. You do not need API keys or a server.
 
---- _Thank you for checking out My Awesome Dictionary App! We hope you find it helpful and enjoy using it to enhance your language skills. Happy learning!_
+The debug APK is in `app/build/outputs/apk/debug/`. It installs as **BDictionary Preview**, alongside the Play edition.
+
+| Variant | Application ID |
+| --- | --- |
+| Release | `top.acpsiam.bdictionary` |
+| Debug | `top.acpsiam.bdictionary.preview` |
+
+### Run the checks
+
+```bash
+./gradlew :app:testDebugUnitTest :app:lintRelease
+```
+
+### Contribute
+
+Found a translation that could be clearer? [Open an issue](https://github.com/acpSiam/BDictionary/issues/new) with the search term, the result you saw and a suggested correction. For a bug, include the Android version and steps to reproduce it. Please remove personal information from screenshots.
+
+<p align="center">
+  Built by <a href="https://github.com/acpSiam">acpSiam</a> ·
+  <a href="https://acpsiam.top">Website</a> ·
+  <a href="mailto:acpsiam@gmail.com">Email</a>
+</p>

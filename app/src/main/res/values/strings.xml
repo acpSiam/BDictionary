@@ -20,7 +20,7 @@
     <string name="more">More</string>
     <string name="additional">Additional</string>
     <string name="added_to_favourites">Added to favourites</string>
-    <string name="pronunciation_not_available">Pronunciation Not Available</string>
+    <string name="pronunciation_not_available">Install an offline voice for this language in Android settings.</string>
     <string name="copied">Copied</string>
 
     <!--    TranslationInnerFragmentMain string resources-->
@@ -61,9 +61,6 @@
     <!--    <string name="proverbs">" (PROVERBS)"</string>-->
     <!--    <string name="idiom">" (IDIOM)"</string>-->
 
-    <!--    ServiceBackgroundJob string resources-->
-    <string name="job_started" translatable="false">Job started</string>
-    <string name="job_cancelled_before_completion" translatable="false">Job cancelled before completion</string>
 
 
     <!--    Side Menu-->
@@ -100,37 +97,14 @@
 
     <!--    Large Strings-->
 
-    <string name="disclaimer_app_dialog">
-        Disclaimer:\n\n
-        The Dictionary App provides translations based on a large database created by the app developer. While efforts have been made to ensure accuracy, translations may not be perfect due to language variations and contextual factors. The database aims to minimize errors, but occasional misspellings or false information may occur. Users are responsible for verifying and validating translations. Language evolution means that some newer words or usages may not be included but effort were made at best. The app developer is not liable for any damages or losses resulting from the use of translations. Third-party content is provided for reference, but its accuracy is not guaranteed. By using the app, you agree to these terms.\n\n
+    <string name="disclaimer_app_dialog">Meanings depend on context. Check important translations with a trusted source. To suggest a correction, email acpsiam@gmail.com.</string>
 
-        Note: This disclaimer is subject to change and should be reviewed periodically.
-    </string>
-
-    <string name="copyright_notice_app_dialog">
-        Copyright 2023 - BDictionary\n\n
-
-        All rights reserved. \n\n
-
-        The source code of this app, including its design, architecture, and functionality is released under an open-source license and is free for anyone to use, modify, and distribute. However, the databases included in this app, except for the grammar database, are the sole property of BDictionary. These databases are protected by copyright laws.\n\n
-
-        The grammar database included in this app has been collected from the internet and does not belong to BDictionary. It is used under fair use, as applicable.\n\n
-
-        You are granted a non-exclusive, non-transferable license to use and access the source code for personal, educational, and non-commercial purposes. You may modify and distribute the source code in accordance with the terms of the open-source license.\n\n
-
-        However, you may not modify, distribute, reproduce, sell, or create derivative works based on the databases, except for the grammar database, without the explicit written permission of BDictionary owner. Unauthorized use, reproduction, or distribution of the databases, in whole or in part, may result in severe civil and criminal penalties under applicable law.\n\n
-
-        For inquiries regarding the use or licensing of the databases, except for the grammar database, please contact Acp Siam at acpsiam@gmail.com or look at the Developer Info panel.\n\n
-
-        Any other trademarks, logos, or copyrighted materials used in this app belong to their respective owners and are used under fair use or with permission.
-    </string>
+    <string name="copyright_notice_app_dialog">© 2023–2026 BDictionary. Source code is available on GitHub. Dictionary data, fonts, illustrations and animations may have separate terms. Check the applicable licences before reuse. Contact acpsiam@gmail.com with questions.</string>
 
 
     <!--    KEYS ONLY-->
     <!--    Shared Preferences Strings-->
     <string name="SHARED_PREFERENCES_APP_PROCESS" translatable="false">SHARED_PREFERENCES_APP_PROCESS</string>
-    <string name="DEVICE_UID" translatable="false">DEVICE_UID</string>
-    <string name="DEVICE_INFO" translatable="false">DEVICE_INFO</string>
     <string name="SETUP_DB_VERSION" translatable="false">SETUP_DB_VERSION</string>
     <string name="CURRENT_LOCALE" translatable="false">CURRENT_LOCALE</string>
     <string name="SELECTED_THEME_COLOR" translatable="false">SELECTED_THEME_COLOR_STR</string>
@@ -159,6 +133,6 @@
     <string name="voice_unavailable">Voice input is unavailable.</string>
     <string name="choose_category">Choose at least one category.</string>
     <string name="open_english">Explore English entries</string>
-    <string name="voice_language">Choose a language to speak</string>
+    <string name="voice_language">Choose a language. Your speech service may use the internet.</string>
     <string name="contact_unavailable">No app is available to open this link.</string>
 </resources>

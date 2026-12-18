@@ -17,3 +17,23 @@ local.properties
 app/build/
 .idea/
 
+# Keep local signing keys, credentials and generated binaries out of Git.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.pk8
+*.key
+*.apk
+*.aab
+*.apks
+/app/release/
+keystore.properties
+key.properties
+signing.properties
+.env
+.env.*
+google-services.json
+*service-account*.json
+*adminsdk*.json
