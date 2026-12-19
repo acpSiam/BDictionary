@@ -1,0 +1,7 @@
+<resources>
+    <color name="practice_surface">@android:color/system_accent1_50</color>
+    <color name="practice_text">@android:color/system_accent1_900</color>
+    <color name="practice_primary">@android:color/system_accent1_700</color>
+    <color name="practice_on_primary">@android:color/system_accent1_0</color>
+    <color name="practice_soft">@android:color/system_accent1_100</color>
+</resources>

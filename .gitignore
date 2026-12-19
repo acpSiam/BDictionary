@@ -1,23 +1,27 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-
-app/build/
+# Gradle, Android Studio and machine-specific settings
+.gradle/
 .idea/
+*.iml
+/local.properties
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+.kotlin/
+.DS_Store
 
-# Keep local signing keys, credentials and generated binaries out of Git.
+# Local Android Studio bundle and APK output
+/app/release/
+/app/debug/
+*.apk
+*.aab
+*.apks
+*.apk.idsig
+*.hprof
+hs_err_pid*.log
+
+# Signing materials and local credentials
 *.jks
 *.keystore
 *.p12
@@ -25,10 +29,6 @@ app/build/
 *.pem
 *.pk8
 *.key
-*.apk
-*.aab
-*.apks
-/app/release/
 keystore.properties
 key.properties
 signing.properties

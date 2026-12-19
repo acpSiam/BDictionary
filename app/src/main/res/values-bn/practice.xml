@@ -1,0 +1,12 @@
+<resources>
+    <string name="practice_title">হোম স্ক্রিনে ফ্ল্যাশকার্ড</string>
+    <string name="practice_summary">অফলাইনে ১২০টি শব্দ শিখুন। কঠিন শব্দগুলো বারবার অনুশীলন করুন।</string>
+    <string name="practice_help">আগে অর্থ অনুমান করুন, তারপর উত্তর দেখুন। আরও দুটি কার্ডের পর শব্দটি আবার দেখতে ‘আবার’ চাপুন। ‘শিখেছি’ চাপলে শব্দটি আরও পরে আসবে। ভাষা বদলাতে তীরচিহ্নে আর বিস্তারিত জানতে শব্দে চাপুন।\n\nশুধু অনুশীলনের শব্দ হোম স্ক্রিনে দেখা যাবে। উইজেট সরালে এর অগ্রগতি মুছে যাবে।</string>
+    <string name="practice_add">উইজেট যোগ করুন</string>
+    <string name="practice_manual">হোম স্ক্রিনের খালি জায়গায় চেপে ধরে উইজেট থেকে BDictionary বেছে নিন।</string>
+    <string name="practice_hint">বিস্তারিত জানতে শব্দে চাপুন</string>
+    <string name="practice_swap">অনুবাদের দিক বদলান</string>
+    <string name="practice_reveal">উত্তর দেখুন</string>
+    <string name="practice_again">আবার</string>
+    <string name="practice_known">শিখেছি</string>
+</resources>

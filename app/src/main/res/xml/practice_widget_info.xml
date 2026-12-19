@@ -1,0 +1,7 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="240dp" android:minHeight="150dp"
+    android:minResizeWidth="200dp" android:minResizeHeight="144dp"
+    android:targetCellWidth="4" android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
+    android:initialLayout="@layout/practice_widget" android:previewLayout="@layout/practice_widget"
+    android:description="@string/practice_summary" android:updatePeriodMillis="0" />

@@ -1,0 +1,120 @@
+Horizon|দিগন্ত
+Curiosity|কৌতূহল
+Resilient|ঘুরে দাঁড়াতে সক্ষম
+Twilight|গোধূলি
+Gratitude|কৃতজ্ঞতা
+Whisper|ফিসফিস করে বলা
+Journey|যাত্রা
+Serenity|প্রশান্তি
+Courage|সাহস
+Ambition|উচ্চাকাঙ্ক্ষা
+Lantern|লণ্ঠন
+Patience|ধৈর্য
+Summit|শিখর
+Wisdom|প্রজ্ঞা
+Glimpse|এক ঝলক
+Reflection|প্রতিফলন
+Absence|অনুপস্থিতি
+Silence|নীরবতা
+Promise|প্রতিশ্রুতি
+Inspire|অনুপ্রাণিত করা
+Kindness|দয়া
+Endless|অন্তহীন
+Meadow|তৃণভূমি
+Rhythm|ছন্দ
+Shelter|আশ্রয়
+Dawn|ভোর
+Delight|আনন্দ
+Pebble|নুড়ি
+Harvest|ফসল
+Thunder|বজ্রধ্বনি
+Companion|সঙ্গী
+Memory|স্মৃতি
+Ancient|প্রাচীন
+Mystery|রহস্য
+Imagination|কল্পনা
+Echo|প্রতিধ্বনি
+Fragrance|সুবাস
+Dew|শিশির
+Melody|সুর
+Island|দ্বীপ
+Liberty|স্বাধীনতা
+Firefly|জোনাকি
+Ripple|ছোট ঢেউ
+Gentle|কোমল
+Tranquil|শান্ত
+Feather|পালক
+Ephemeral|ক্ষণস্থায়ী
+Distance|দূরত্ব
+Accurate|নির্ভুল
+Opportunity|সুযোগ
+Confident|আত্মবিশ্বাসী
+Suggest|প্রস্তাব করা
+Efficient|দক্ষ
+Influence|প্রভাব
+Doubt|সন্দেহ
+Advantage|সুবিধা
+Priority|অগ্রাধিকার
+Reliable|নির্ভরযোগ্য
+Forecast|পূর্বাভাস
+Purpose|উদ্দেশ্য
+Habit|অভ্যাস
+Evidence|প্রমাণ
+Frequent|ঘন ঘন
+Explain|ব্যাখ্যা করা
+Advice|পরামর্শ
+Observe|পর্যবেক্ষণ করা
+Essential|অপরিহার্য
+Mistake|ভুল
+Permission|অনুমতি
+Improve|উন্নতি করা
+Progress|অগ্রগতি
+Limit|সীমা
+Achievement|অর্জন
+Decide|সিদ্ধান্ত নেওয়া
+Compare|তুলনা করা
+Urgent|জরুরি
+Challenge|চ্যালেঞ্জ
+Income|আয়
+Benefit|উপকার
+Expand|প্রসারিত করা
+Approach|পদ্ধতি
+Practical|ব্যবহারিক
+Estimate|অনুমান করা
+Accident|দুর্ঘটনা
+Curious|কৌতূহলী
+Generous|উদার
+Sincere|আন্তরিক
+Humble|বিনয়ী
+Honesty|সততা
+Loyalty|বিশ্বস্ততা
+Surprise|বিস্ময়
+Harmony|সম্প্রীতি
+Empathy|সহমর্মিতা
+Forgive|ক্ষমা করা
+Belief|বিশ্বাস
+Anxiety|উদ্বেগ
+Respect|সম্মান
+Prevent|প্রতিরোধ করা
+Encourage|উৎসাহ দেওয়া
+Struggle|সংগ্রাম
+Preserve|সংরক্ষণ করা
+Abundant|প্রচুর
+Fragile|ভঙ্গুর
+Scarcity|অভাব
+Transparent|স্বচ্ছ
+Reluctant|অনিচ্ছুক
+Cautious|সতর্ক
+Flexible|নমনীয়
+Precious|মূল্যবান
+Sufficient|যথেষ্ট
+Accumulate|জমা করা
+Consequence|পরিণাম
+Inevitable|অনিবার্য
+Distinct|স্বতন্ত্র
+Diverse|বৈচিত্র্যময়
+Predict|ভবিষ্যদ্বাণী করা
+Perseverance|অধ্যবসায়
+Temporary|সাময়িক
+Adapt|মানিয়ে নেওয়া
+Endure|সহ্য করা

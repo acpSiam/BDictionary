@@ -1,0 +1,45 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/practice_surface"
+    android:paddingLeft="12dp" android:paddingRight="12dp"
+    android:paddingBottom="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="@string/practice_brand"
+            android:textSize="13sp" android:textStyle="bold" android:maxLines="1"
+            android:textColor="@color/practice_primary" />
+        <TextView android:id="@+id/card_reverse" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:gravity="center"
+            android:paddingLeft="6dp" android:paddingRight="6dp"
+            android:text="@string/practice_direction" android:textSize="13sp"
+            android:contentDescription="@string/practice_swap"
+            android:textColor="@color/practice_primary" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/card_lookup" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
+        android:gravity="center">
+        <TextView android:id="@+id/card_prompt" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:maxLines="1" android:gravity="center"
+            android:text="@string/practice_example" android:textSize="23sp" android:textStyle="bold"
+            android:textColor="@color/practice_text" android:includeFontPadding="false"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp" android:autoSizeMaxTextSize="25sp" />
+        <TextView android:id="@+id/card_answer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center" android:maxLines="1"
+            android:text="@string/practice_hint" android:textSize="15sp" android:includeFontPadding="false"
+            android:textColor="@color/practice_primary" android:paddingBottom="4dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/card_show" style="@style/PracticeAction"
+        android:layout_width="match_parent" android:layout_height="44dp"
+        android:text="@string/practice_reveal" />
+    <LinearLayout android:id="@+id/card_grades" android:orientation="horizontal"
+        android:layout_width="match_parent" android:layout_height="44dp" android:visibility="gone">
+        <TextView android:id="@+id/card_again" style="@style/PracticeAction"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginEnd="4dp" android:text="@string/practice_again"
+            android:background="@drawable/practice_soft" android:textColor="@color/practice_text" />
+        <TextView android:id="@+id/card_known" style="@style/PracticeAction"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="4dp" android:text="@string/practice_known" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<resources>
+    <style name="PracticeAction">
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/practice_on_primary</item>
+        <item name="android:background">@drawable/practice_primary</item>
+    </style>
+    <string name="practice_brand" translatable="false">BDictionary</string>
+    <string name="practice_direction" translatable="false">EN ⇄ বাংলা</string>
+    <string name="practice_example" translatable="false">Horizon</string>
+    <string name="practice_title">Home screen flashcards</string>
+    <string name="practice_summary">Practise 120 words offline. Review difficult words more often.</string>
+    <string name="practice_help">Guess the translation, then reveal the answer. Tap Again to see it after two other cards or Got it to space out reviews. Tap the arrows to switch languages or the word to open Quick Lookup.\n\nOnly practice words appear on your home screen. Removing a widget clears its progress.</string>
+    <string name="practice_add">Add widget</string>
+    <string name="practice_manual">Touch and hold an empty space on your home screen, choose Widgets, then find BDictionary.</string>
+    <string name="practice_hint">Tap word for details</string>
+    <string name="practice_swap">Switch language direction</string>
+    <string name="practice_reveal">Reveal answer</string>
+    <string name="practice_again">Again</string>
+    <string name="practice_known">Got it</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <color name="practice_surface">#E1F6F1</color>
+    <color name="practice_text">#103F40</color>
+    <color name="practice_primary">#00685F</color>
+    <color name="practice_on_primary">#FFFFFF</color>
+    <color name="practice_soft">#B8E8DC</color>
+</resources>
